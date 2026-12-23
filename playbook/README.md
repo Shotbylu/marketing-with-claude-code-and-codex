@@ -45,11 +45,11 @@ A subagent is a helper with its own instructions and its own context. You pick i
 
 | Job | Model | Why |
 |---|---|---|
-| Count every mention of the version 1 build tool, check every local link | Haiku | Mechanical, no judgement. 92 mentions, 442 links, 0 broken. |
+| List outdated wording, check every local link | Haiku | Mechanical, no judgement. |
 | Audit every number and claim | Opus | Check the source tables before recommending a change. |
 | Rebuild charts, add the claims check, build the kit, write the pages | Sonnet | Building work with clear rules. |
-| Make every page agree with the corrected studies | Haiku | Mechanical. 31 wording fixes. |
-| Final review of the finished repo | Opus | Fresh eyes on everything. It caught a stale PDF and loose wording before publishing. |
+| Make every page agree with the corrected studies | Haiku | Mechanical. |
+| Final review of the finished repo | Opus | Fresh eyes on everything before publishing. |
 
 The same split sits in the three agents in [`.claude/agents/`](../.claude/agents/): [data-auditor](../.claude/agents/data-auditor.md) on Haiku, [campaign-analyst](../.claude/agents/campaign-analyst.md) on Sonnet and [decision-reviewer](../.claude/agents/decision-reviewer.md) on Opus. The auditor and reviewer are read-only, so they cannot "fix" a number to match the story.
 

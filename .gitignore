@@ -14,4 +14,10 @@ data/media/*
 !data/media/starbucks/
 !data/media/samsung/
 !data/media/cursor/
+!data/media/ramp/
+!data/media/target/
+!data/media/ikea/
+!data/media/nvidia/
+!data/media/renault/
+!data/media/linkedin/
 launch-kit/

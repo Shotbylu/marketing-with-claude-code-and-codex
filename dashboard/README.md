@@ -4,7 +4,7 @@
 
 The question was where the money went and which placements could qualify for another booking. Codex combined ten project exports into one table and built the Looker Studio report. Claude Code later checked that the joins preserve spend and clicks. Start with the figures below or open the report to filter by brand and decision.
 
-[Open the interactive Looker Studio report](https://datastudio.google.com/reporting/4ffd2d75-999a-4e48-9619-33cc135b4428/page/tEnnC)
+[Open the interactive Looker Studio report](https://datastudio.google.com/reporting/4ffd2d75-999a-4e48-9619-33cc135b4428/page/tEnnC) (Google sign-in needed)
 
 <!-- summary:start -->
 ## Where did the spend go?
@@ -74,7 +74,7 @@ The dashboard includes 113 exercise deliveries across 14 independent requests. H
 
 ## Rebuild
 
-`python run_all.py` regenerates this file after the studies. To rebuild only this table, run `python dashboard/export.py` from the repository root.
+`python run_all.py` regenerates this file after the studies. To rebuild only this table, run `python dashboard/export.py` from the repository root. Then run `python dashboard/ads_library.py`, which writes the [ads library](../ADS.md) and the site’s copy of it from this table and `data/ads.sqlite`.
 
 The live report uses a Google Sheets snapshot of the CSV. Rerunning the local scripts updates the CSV only.
 

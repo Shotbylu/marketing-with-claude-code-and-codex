@@ -9,6 +9,8 @@ import sqlite3
 import numpy as np
 import pandas as pd
 
+from dashboard.ads_library import FILES, library
+
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data"
 # Each study has a spend plan.
@@ -139,6 +141,39 @@ def check_report():
         assert (ROOT / "docs" / "motion" / f"{film}.mp4").stat().st_size > 0
 
 
+def check_site():
+    """The ads library matches the data, the site's figures hold, and its local links resolve."""
+    ads = library()
+    for name, build in FILES.items():
+        assert (ROOT / name).read_text(encoding="utf-8") == build(ads), f"{name} is stale: run dashboard/ads_library.py"
+    export = pd.read_csv(ROOT / "dashboard/portfolio_results.csv")
+    open_rows = export[~export.decision.isin(["ineligible", "closed"])]
+    audiences = open_rows[["case_id", "region", "channel"]].drop_duplicates()
+    traps = open_rows[(open_rows.cost_rank == 1) & (open_rows.passes_quality == 0)]
+    assert (len(ads), len(traps), len(audiences)) == (34, 8, 20)  # the numbers in README.md and docs/index.html
+    # The cheapest-against-picked examples on the front page
+    for region, brand, cheap, pick in [("Boston", "Starbucks", (6.00, 12), (9.00, 4)),
+                                       ("Texas", "Samsung", (3.65, 19.05), (4.92, 7.14)),
+                                       ("Greater London", "Renault", (4.50, 20), (5.92, 7.7))]:
+        rows = open_rows[(open_rows.region == region) & (open_rows.brand == brand)]
+        for part, (cost, rate) in [(rows[rows.cost_rank == 1], cheap), (rows[rows.planned_budget_usd > 0], pick)]:
+            row, = part.itertuples()
+            assert abs(row.cost_per_outcome_usd - cost) < .0051 and abs(row.quality_pct - rate) < .051, (brand, row)
+    pages = {p.name: p.read_text(encoding="utf-8") for p in (ROOT / "docs").glob("*.html")}
+    ids = {name: set(re.findall(r'\bid="([^"]+)"', html)) for name, html in pages.items()}
+    ids["library.html"] |= {a["id"] for a in ads}  # cards are drawn by library.js
+    for name, html in pages.items():
+        markup = re.sub(r"<script>.*?</script>", "", html, flags=re.S)
+        for ref in re.findall(r'(?:href|src|poster)="([^"]+)"', markup):
+            if re.match(r"\w+:", ref):
+                continue
+            path, _, anchor = ref.partition("#")
+            path = path.split("?")[0]
+            target = name if path == "" else "index.html" if path == "./" else path
+            assert (ROOT / "docs" / target).exists(), (name, ref)
+            assert not anchor or anchor in ids[target], (name, ref)
+
+
 # Claims check: every number in a headline (callout lines and the root "Key finding" column)
 # must come from that study's CSVs, or from a generic derivation of them (see claim_pool).
 # Exceptions: {(file relative to repo, number as written): reason}. Keep this short and justified.
@@ -258,9 +293,10 @@ def main():
                 assert (doc.parent/href.split("#")[0]).exists(), (doc,href)
     check_findings()
     check_report()
+    check_site()
     claims = check_claims()
     print(f"Passed {len(FOLDERS)} exercises, dashboard export, {len(decisions)} requests, "
-          f"{len(decisions.intersection(examples))} worked allocation checks, all local links and {claims} headline claims.")
+          f"{len(decisions.intersection(examples))} worked allocation checks, the ads library, all local links and {claims} headline claims.")
 
 
 if __name__=="__main__":

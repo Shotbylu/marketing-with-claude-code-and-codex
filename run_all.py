@@ -11,4 +11,5 @@ if __name__ == "__main__":
         print(f"Building {script.parent.name}", flush=True)
         subprocess.run([sys.executable, str(script)], check=True)
     subprocess.run([sys.executable, str(ROOT / "dashboard" / "export.py")], check=True)
+    subprocess.run([sys.executable, str(ROOT / "dashboard" / "ads_library.py")], check=True)
     subprocess.run([sys.executable, str(ROOT / "verify.py")], check=True)

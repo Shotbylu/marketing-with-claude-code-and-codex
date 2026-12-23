@@ -29,6 +29,8 @@ any rule.
 - `portfolio/`: shared code. `core.py` (Study class), `figures.py` (charts), `base.sql` (latest-report views).
 - `verify.py`: checks tables, plans, source reports and links. `run_all.py`: rebuilds everything.
 - `dashboard/export.py`: writes `dashboard/portfolio_results.csv`.
+- `dashboard/ads_library.py`: writes `ADS.md` and `docs/ads-data.js` from that table and `data/ads.sqlite`. Do not edit those two by hand.
+- `docs/`: the site. `index.html` tells the story, `library.html` is the ads library.
 - `data/`: read-only exercise databases. Do not edit.
 
 ## How to run
@@ -38,7 +40,7 @@ uv run --no-project --python 3.12 --with-requirements requirements.txt python ru
 uv run --no-project --python 3.12 --with-requirements requirements.txt python verify.py
 ```
 
-`run_all.py` rebuilds all studies, the dashboard export, then runs `verify.py`. Run `verify.py`
+`run_all.py` rebuilds all studies, the dashboard export and the ads library, then runs `verify.py`. Run `verify.py`
 alone after a small edit. A failing check means stop and fix, not edit the check.
 
 ## Which tool for what

@@ -21,7 +21,7 @@ The [worked examples](../data/sample_output.csv) treat populated reports with bl
 | Unit cost | Divide total spend by total qualifying outcomes for the same cohort. A zero or missing count has no unit cost. Target’s net event already deducts returns and cancellations. |
 | Quality | Divide the secondary numerator by its denominator, multiply by 100 and apply the request’s operator and limit before rounding. Flag the cost leader if it fails. |
 | Budget | Use the latest published and effective ad limits, remaining capacity, scope ceilings and applicable shared caps. Stop when the authorised room runs out. |
-| Video | Among these ten brands, only Starbucks (64 segment rows), Samsung (44) and Cursor (44) have video metrics. Only their six MP4s are included. Each study uses its own request’s visible intervals. Starbucks labels estimates between boundaries. |
+| Video | Among these ten brands, only Starbucks (64 segment rows), Samsung (44) and Cursor (44) have video metrics. Their six MP4s are included, along with the 16 images used by the other ads. Each study uses its own request’s visible intervals. Starbucks labels estimates between boundaries. |
 
 ## Trace a decision
 

@@ -3,172 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Claude Code for Marketing | Ten brand studies</title>
+<title>Claude Code for Marketing | Lungelo Sibisi, paid advertising with AI</title>
 <link rel="icon" href="data:,">
-<meta name="description" content="Explore 113 ad deliveries across ten brands in the HackerRank marketing dataset. Compare campaigns, check the evidence and review six audit findings.">
-<style>
-:root{
-  --ink:#0E1E2F; --ink2:#5B6B7B; --grid:#E3E8EE; --context:#B9C4CF;
-  --focus:#1F4FD1; --compare:#E0892B; --pass:#1E7F4F; --fail:#C8382A;
-  --paper:#FFFFFF; --wash:#F6F8FB;
-  --font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-  --serif:Georgia,"Iowan Old Style","Times New Roman",serif;
-  --max:1120px;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--font)}
-img{max-width:100%;height:auto;display:block}
-a{color:var(--focus);text-underline-offset:3px}
-a:hover{text-decoration-thickness:2px}
-:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:2px}
-.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:10px 14px;z-index:20}
-.skip:focus{left:8px}
-.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
-#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--focus);z-index:30}
-
-/* nav */
-@media (max-width:600px){header.top{position:static}}
-header.top{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--grid);z-index:10}
-header.top .wrap{display:flex;gap:20px;align-items:center;justify-content:space-between;min-height:56px;flex-wrap:wrap}
-.brand{font-weight:700;color:var(--ink);text-decoration:none;letter-spacing:.01em}
-nav ul{display:flex;gap:4px 18px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
-nav a{color:var(--ink2);text-decoration:none;font-size:14px;padding:6px 0;border-bottom:2px solid transparent}
-nav a:hover,nav a[aria-current="true"]{color:var(--ink);border-bottom-color:var(--focus)}
-
-/* type */
-.kicker{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);margin:0 0 14px}
-h1,h2,h3{font-family:var(--serif);line-height:1.15;margin:0;font-weight:700;letter-spacing:-.01em}
-h1{font-size:clamp(34px,5.6vw,60px);max-width:17ch}
-h2{font-size:clamp(28px,3.8vw,40px);max-width:24ch}
-h3{font-size:21px;font-family:var(--font);letter-spacing:0}
-.lede{font-size:clamp(18px,2vw,21px);color:var(--ink);max-width:62ch}
-.muted{color:var(--ink2)}
-section{padding:88px 0;border-top:1px solid var(--grid)}
-section.hero{border-top:0;padding:72px 0 80px}
-.intro{max-width:64ch;margin:18px 0 40px;color:var(--ink2);font-size:18px}
-
-/* hero */
-.hero-grid{display:grid;grid-template-columns:1fr;gap:40px}
-.hero-grid .lede{max-width:70ch}
-.stat{display:flex;align-items:baseline;gap:14px;margin:30px 0 8px}
-.stat b{white-space:nowrap;font-family:var(--serif);font-size:clamp(64px,9vw,112px);line-height:1;color:var(--focus)}
-.stat span{font-size:18px;color:var(--ink2);max-width:22ch;line-height:1.35}
-.figure{margin:0;border:1px solid var(--grid);background:#fff}
-.figure figcaption{font-size:14px;color:var(--ink2);padding:12px 16px;border-top:1px solid var(--grid)}
-.figure.missing{padding:28px;color:var(--ink2)}
-.cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
-.btn{display:inline-block;padding:11px 18px;border:2px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
-.btn:hover{background:var(--ink);color:#fff}
-.btn.primary{background:var(--ink);color:#fff}
-.btn.primary:hover{background:var(--focus);border-color:var(--focus)}
-.note{border-left:4px solid var(--compare);background:var(--wash);padding:14px 18px;font-size:15px;color:var(--ink);margin:36px 0 0;max-width:80ch}
-
-/* timeline */
-.timeline{list-style:none;margin:0;padding:0;position:relative}
-.timeline::before{content:"";position:absolute;left:15px;top:6px;bottom:6px;width:2px;background:var(--grid)}
-.timeline li{position:relative;padding:0 0 34px 56px}
-.timeline li:last-child{padding-bottom:0}
-.dot{position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--paper);border:2px solid var(--ink);font:700 14px/28px var(--font);text-align:center}
-.step-head{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-bottom:6px}
-.chip{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 10px;border:2px solid var(--ink);color:var(--ink);background:#fff}
-.chip.haiku{border-style:dotted;border-color:var(--ink2)}
-.chip.sonnet{border-color:var(--focus)}
-.chip.opus{border-color:var(--compare);border-width:3px}
-.chip.plan{background:var(--ink);color:#fff}
-.step-body{margin:0;max-width:70ch}
-.found{margin:8px 0 0;font-weight:600}
-.found .num{font-family:var(--serif);font-size:1.15em}
-
-/* cards */
-.grid{display:grid;gap:24px}
-.g3{grid-template-columns:repeat(3,1fr)}
-.g2{grid-template-columns:repeat(2,1fr)}
-.card{border:1px solid var(--grid);background:#fff;display:flex;flex-direction:column}
-.card .body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
-.card h3{font-size:19px}
-.tag{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
-.card .links{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;padding-top:6px}
-.card img{border-bottom:1px solid var(--grid);background:#fff;width:100%}
-.sev{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
-.sev.crit{color:var(--fail)}
-.audit .card{border-top:4px solid var(--ink)}
-.audit .card.crit{border-top-color:var(--fail)}
-.audit p{margin:0}
-.kit .card{border-top:4px solid var(--focus)}
-.kit code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em}
-.steps{counter-reset:s;list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
-.steps li{counter-increment:s;padding:14px 18px 14px 56px;position:relative;background:var(--wash);border:1px solid var(--grid)}
-.steps li::before{content:counter(s);position:absolute;left:16px;top:12px;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;font-weight:700;text-align:center;line-height:28px}
-pre{background:var(--ink);color:#fff;padding:14px 18px;overflow:auto;margin:8px 0 0;font-size:14px;line-height:1.5}
-
-/* explorer */
-.controls{display:flex;gap:18px 24px;flex-wrap:wrap;align-items:flex-end;margin-bottom:18px}
-.controls label{display:flex;flex-direction:column;font-size:13px;font-weight:700;color:var(--ink);gap:4px}
-select{font:inherit;font-size:15px;padding:9px 12px;border:2px solid var(--ink);background:#fff;color:var(--ink);min-width:170px}
-button.reset{font:inherit;font-size:15px;padding:9px 14px;border:2px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}
-button.reset:hover{background:var(--ink);color:#fff}
-.summary{font-size:16px;margin:0 0 14px;min-height:1.6em}
-.summary b{font-family:var(--serif);font-size:1.2em}
-.tablewrap{overflow:auto;max-height:560px;border:1px solid var(--grid)}
-table{border-collapse:collapse;width:100%;font-size:14px;min-width:820px}
-th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--grid);white-space:nowrap}
-td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
-thead th{position:sticky;top:0;background:var(--wash);z-index:2;padding:0}
-thead button{font:inherit;font-weight:700;font-size:13px;color:var(--ink);background:none;border:0;cursor:pointer;padding:10px 12px;width:100%;text-align:inherit}
-thead button:hover{background:var(--grid)}
-th[aria-sort="ascending"] button::after{content:" \25B2";font-size:10px}
-th[aria-sort="descending"] button::after{content:" \25BC";font-size:10px}
-tbody tr:hover{background:var(--wash)}
-.dec{font-weight:700}
-.dec.clears{color:var(--pass)}
-.dec.fails{color:var(--fail)}
-.dec.other{color:var(--ink2)}
-.msg{border:2px solid var(--fail);padding:16px 20px;color:var(--ink);background:#fff}
-.hint{font-size:14px;color:var(--ink2);margin-top:10px}
-video{width:100%;max-width:640px;background:var(--ink);display:block}
-
-/* footer */
-footer{background:var(--ink);color:#fff;padding:56px 0 64px;margin-top:0}
-footer a{color:#fff}
-footer .muted{color:#C9D3DD}
-footer p{max-width:78ch}
-.links-row{display:flex;flex-wrap:wrap;gap:8px 22px;margin:0 0 22px;padding:0;list-style:none}
-
-@media (max-width:900px){
-  .g3{grid-template-columns:repeat(2,1fr)}
-  section{padding:64px 0}
-}
-@media (max-width:600px){
-  body{font-size:16px}
-  .wrap{padding:0 18px}
-  .g3,.g2{grid-template-columns:1fr}
-  header.top .wrap{padding-top:8px;padding-bottom:8px}
-  nav ul{gap:2px 14px}
-  .timeline li{padding-left:48px}
-  .stat{flex-wrap:wrap;gap:6px}
-  section.hero{padding:44px 0 56px}
-}
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *{transition:none!important;animation:none!important}
-}
-@media (prefers-reduced-motion:no-preference){
-  .btn,nav a,.card{transition:background .15s,color .15s,border-color .15s,box-shadow .15s}
-  .card:hover{box-shadow:0 6px 24px rgba(14,30,47,.08)}
-}
-</style>
-<link rel="stylesheet" href="design.css?v=inline1"></head>
+<link rel="canonical" href="https://shotbylu.github.io/claude-code-for-marketing/docs/">
+<meta name="description" content="Lungelo Sibisi, paid advertising specialist, uses Claude Code to test which ad deserves the next round of budget. Ten worked studies and a library of 34 ads.">
+<meta name="author" content="Lungelo Sibisi">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Claude Code for Marketing | Lungelo Sibisi, paid advertising with AI">
+<meta property="og:description" content="Lungelo Sibisi, paid advertising specialist, uses Claude Code to test which ad deserves the next round of budget. Ten worked studies and a library of 34 ads.">
+<meta property="og:url" content="https://shotbylu.github.io/claude-code-for-marketing/docs/">
+<meta property="og:image" content="https://shotbylu.github.io/claude-code-for-marketing/docs/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="base.css?v=library1">
+<link rel="stylesheet" href="design.css?v=library1">
+</head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div id="progress" aria-hidden="true"></div>
 
 <header class="top" id="top">
 <div class="wrap">
-<div class="out"><a href="https://github.com/Shotbylu/claude-code-for-marketing">GitHub</a><a href="#studies">Studies</a></div>
+<div class="out"><a href="library.html">Ads library</a><a href="#studies">Studies</a><a href="https://github.com/Shotbylu/claude-code-for-marketing">GitHub</a></div>
 <a class="mark" href="#top">Ad studies<span>.</span></a>
-<details id="menu"><summary aria-label="Section menu"><i></i><i></i><i></i></summary>
-<nav aria-label="Sections"><a href="#ads">Company ads</a><a href="#films">Films</a><a href="#brief">Starbucks brief</a><a href="#run">The run</a><a href="#audit">Audit findings</a><a href="#studies">Ten studies</a><a href="#explore">Explore data</a><a href="#kit">The kit</a></nav></details>
+<details id="menu"><summary aria-label="Chapters menu"><i></i><i></i><i></i></summary>
+<nav aria-label="Chapters"><a href="#problem">1. The problem</a><a href="#brief">2. One decision</a><a href="#run">3. How I work with AI</a><a href="#audit">4. What the checks caught</a><a href="#studies">5. Ten studies</a><a href="library.html">6. Ads library</a><a href="#kit">7. Use the kit</a><a href="#contact">Contact</a></nav></details>
 </div></header>
 <main id="main">
 <section class="masthead">
@@ -176,230 +34,196 @@ footer p{max-width:78ch}
 <h1>Claude Code<br>for Marketing</h1>
 <span class="cursor first" aria-hidden="true">Codex</span><span class="cursor second" aria-hidden="true">Claude</span>
 </div>
-<p>Which ad deserves the next round of spend? Explore ten brands in the HackerRank marketing dataset and see how the answer changes when you check the numbers.</p>
-<a href="#ads" class="watch">Explore the ads <b></b></a> &nbsp; <a href="#films" style="color:inherit">Watch the films</a>
+<p>I’m Lungelo Sibisi, a paid advertising specialist. I use AI to work out which ad deserves the next round of budget, then check the answer before anyone spends. Here is how, across ten brands from the HackerRank practice dataset.</p>
+<a href="#problem" class="watch">Start the story <b></b></a> &nbsp; <a href="library.html" class="plain">Open the ads library</a>
 </section>
 <div class="metrics wrap">
-<a href="#studies"><strong>10</strong>Brand studies</a><a href="#explore"><strong>113</strong>Ad deliveries</a><a href="#overview"><strong>14</strong>Campaign briefs</a><a href="#audit"><strong>06</strong>Featured findings</a>
+<a href="#studies"><strong>10</strong>Brand studies</a><a href="library.html"><strong>34</strong>Ads in the library</a><a href="library.html#explore"><strong>113</strong>Ad deliveries checked</a><a href="#audit"><strong>06</strong>Featured findings</a>
 </div>
-<section id="ads" aria-labelledby="ads-title"><div class="wrap">
-<p class="kicker">Creative library &nbsp; / &nbsp; HackerRank exercise data</p>
-<h2 id="ads-title">See the ads behind the numbers</h2>
-<p>Compare 34 ads across ten brands. The dataset includes video for selected ads and copy for every ad.</p>
-<div id="companies" aria-label="Choose a brand" role="group"></div>
-<div class="stage">
-<div id="creative"></div>
-<div class="compare">
-<div class="ad-head"><h3 id="company"></h3><label>Ad variant <select id="variant"></select></label></div>
-<div id="ad-info" aria-live="polite"></div>
-<a id="read-study">Read the study ↗</a>
-</div></div>
-<noscript><a href="https://github.com/Shotbylu/claude-code-for-marketing/blob/main/ADS.md">Browse all ads on GitHub</a></noscript>
-</div></section>
-<section id="films"><div class="wrap"><p class="kicker">The audit in motion &nbsp; / &nbsp; Exercise data</p>
-<h2>Three campaign decisions</h2>
-<p class="intro">Watch the analysis first, then compare the campaign ads below each film.</p><div class="movies">
-<figure><video aria-label="Starbucks click timing" playsinline controls preload="none" poster="motion/starbucks.png" src="motion/starbucks.mp4"></video><figcaption><small>04 / Starbucks &nbsp; · &nbsp; 15s</small><h3>Which shot opens the ad?</h3>One second drew 36 of 73 in-video clicks. Test that shot first and compare cost per first order.<a href="#brief">See the edit brief ↗</a></figcaption></figure>
-<figure><video aria-label="Renault no-show comparison" playsinline controls preload="none" poster="motion/renault.png" src="motion/renault.mp4"></video><figcaption><small>07 / Renault &nbsp; · &nbsp; 15s</small><h3>Would reminders help?</h3>Reviewed no-show rates were lower in the Midlands than in London. Test a clearer headline first.<a href="https://github.com/Shotbylu/claude-code-for-marketing/blob/main/07-renault-automotive-lead-to-test-drive-analysis/CASE_STUDY.md">Read the study ↗</a></figcaption></figure>
-<figure><video aria-label="Fanout revised cross-posts" playsinline controls preload="none" poster="motion/fanout.png" src="motion/fanout.mp4"></video><figcaption><small>09 / Fanout &nbsp; · &nbsp; 15s</small><h3>Which report counts?</h3>The signed review cut first cross-posts from 160 to 120. A different ad came out cheapest.<a href="https://github.com/Shotbylu/claude-code-for-marketing/blob/main/09-fanout-marketing-attribution-and-reporting-audit/CASE_STUDY.md">Check the report ↗</a></figcaption></figure>
-</div><a class="btn" href="#studies">Explore all ten brands ↓</a></div></section>
-<dialog id="cinema" aria-label="Film player"><button type="button">Close ×</button><div></div></dialog>
-<script>
-const player=document.querySelector('#cinema');
-if(player.showModal){
-player.querySelector('button').onclick=()=>player.close();
-player.onclose=()=>{player.querySelector('video')?.pause();player.querySelector('div').replaceChildren()};
-document.querySelectorAll('.movies video').forEach(v=>{
-const b=document.createElement('button');b.className='expand';b.setAttribute('aria-label','Play '+v.getAttribute('aria-label'));
-b.innerHTML='<img alt="" width="1280" height="720" src="'+v.poster+'"><span>▶ &nbsp; Play</span>';
-v.replaceWith(b);
-b.onclick=()=>{player.querySelector('div').replaceChildren(v);player.showModal();v.currentTime=0;v.play().catch(()=>{})}
-})
-}
-const menu=document.querySelector('#menu');
-document.addEventListener('click',e=>{if(!e.target.closest('summary'))menu.open=false});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.open=false;menu.querySelector('summary').focus()}});
-document.addEventListener('play',e=>{if(e.target.matches('video'))document.querySelectorAll('video').forEach(v=>{if(v!==e.target)v.pause()})},true)
-</script>
+<nav class="chapters" aria-label="On this page"><div class="wrap"><a href="#problem">1. The problem</a><a href="#brief">2. One decision</a><a href="#run">3. How I work with AI</a><a href="#audit">4. What the checks caught</a><a href="#studies">5. Ten studies</a><a href="#library">6. Ads library</a><a href="#kit">7. Use the kit</a></div></nav>
 
-<section class="hero" id="brief">
+<section id="problem" aria-labelledby="problem-h">
   <div class="wrap">
-    <div class="hero-grid">
-      <div>
-        <p class="kicker">Claude Code for Marketing</p>
-        <h2>Which second of a Starbucks ad would you move to the front?</h2>
-        <div class="stat" role="img" aria-label="36 of 73 in-video call-to-action clicks in one second">
-          <b>36<span style="font-size:.4em;color:var(--ink2)"> of 73</span></b>
-          <span>in-video CTA clicks landed in a single second of the ad.</span>
-        </div>
-        <p class="lede">In the Seattle exercise, 490 of 1,180 playbacks ended before the three-second mark. The next second, the phone screen showing order-ahead, drew the clicks. The same delivery logged 193 clicks in all, so this is a finding about in-video button clicks.</p>
-        <p class="lede">The next step is an A/B test, not a conclusion: swap that shot into the opening and keep the cut only if cost per first order falls and seven-day uninstalls stay at or below 10%.</p>
-        <div class="cta-row">
-          <a class="btn" href="#brief-ad">See the original ad</a><a class="btn primary" href="https://github.com/Shotbylu/claude-code-for-marketing/blob/main/04-starbucks-video-creative-performance-analysis/CASE_STUDY.md">Read the edit brief</a>
-          <a class="btn" href="https://github.com/Shotbylu/claude-code-for-marketing/blob/main/playbook/README.md">Open the playbook</a>
-          <a class="btn" href="https://github.com/Shotbylu/claude-code-for-marketing">Repo on GitHub</a>
-        </div>
-      </div>
-      <div><div id="brief-ad"></div><figure class="figure">
-        <img src="../04-starbucks-video-creative-performance-analysis/outputs/clicks.png" width="1824" height="960" alt="Bar chart of in-video call-to-action clicks by interval for the Starbucks Seattle video. The order-ahead screen between seconds 3 and 4 drew 36 clicks. The opening three seconds drew 14.">
-        <figcaption>Source: study 04, outputs/moments.csv. Four measured intervals: 14, 36, 15 and 8 clicks.</figcaption>
-      </figure></div>
+    <p class="kicker">1 / The problem</p>
+    <h2 id="problem-h">The cheapest ad is often the wrong one</h2>
+    <div class="stat"><b>8<span class="of"> of 20</span></b><span>approved audiences had a cheapest ad that failed its quality limit.</span></div>
+    <p class="intro">Ad platforms show you the lowest cost per result. They do not show you which of those customers uninstall, return the product or never turn up. So every study here sets a quality limit first, then looks for the cheapest ad that stays inside it.</p>
+    <div class="grid g3">
+      <article class="card"><div class="body">
+        <span class="tag">Study 04 &middot; Boston</span>
+        <h3>First app orders at Starbucks</h3>
+        <p><strong class="dec fails">Cheapest, not picked</strong><br>$6.00 per first order, but 12% uninstalled within seven days. The limit is 10%.</p>
+        <p><strong class="dec clears">Picked</strong><br>$9.00 per first order, with 4% uninstalls.</p>
+        <p class="links"><a href="library.html?brand=Starbucks">See the ads</a></p>
+      </div></article>
+      <article class="card"><div class="body">
+        <span class="tag">Study 03 &middot; Texas</span>
+        <h3>Phone sales at Samsung</h3>
+        <p><strong class="dec fails">Cheapest, not picked</strong><br>$3.65 per retained order, but 19.05% came back. The limit is 8%.</p>
+        <p><strong class="dec clears">Picked</strong><br>$4.92 per retained order, with 7.14% returns.</p>
+        <p class="links"><a href="library.html?brand=Samsung">See the ads</a></p>
+      </div></article>
+      <article class="card"><div class="body">
+        <span class="tag">Study 07 &middot; Greater London</span>
+        <h3>Test drives at Renault</h3>
+        <p><strong class="dec fails">Cheapest, not picked</strong><br>$4.50 per qualifying drive, but 20% of bookings were no-shows. The limit is 18%.</p>
+        <p><strong class="dec clears">Picked</strong><br>$5.92 per qualifying drive, with 7.7% no-shows.</p>
+        <p class="links"><a href="library.html?brand=Renault">See the ads</a></p>
+      </div></article>
     </div>
-    <p class="note">The Starbucks exercise uses the Seattle click data to propose an edit. A controlled test would show whether the edit improves order costs.</p>
+    <p class="next"><a href="#brief">Next: follow one decision from start to finish ↓</a></p>
   </div>
 </section>
 
-<!-- THE RUN -->
+<section class="hero" id="brief" aria-labelledby="brief-h">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <p class="kicker">2 / One decision, start to finish</p>
+        <h2 id="brief-h">Which second of a Starbucks ad would you move to the front?</h2>
+        <div class="stat">
+          <b>36<span class="of"> of 73</span></b>
+          <span>in-video button clicks landed in a single second of the ad.</span>
+        </div>
+        <p class="lede"><strong>What the data showed.</strong> In the Seattle exercise, 490 of 1,180 playbacks ended before the three-second mark. The next second, the phone screen showing order-ahead, drew the clicks.</p>
+        <p class="lede"><strong>What I would do.</strong> Run an A/B test. Move that shot into the opening and keep the new cut only if cost per first order falls and seven-day uninstalls stay at or below 10%.</p>
+        <p class="lede"><strong>What it cannot prove.</strong> The delivery logged 193 clicks in all, so this is a finding about clicks inside the video, not about sales.</p>
+        <div class="cta-row">
+          <a class="btn primary" href="https://github.com/Shotbylu/claude-code-for-marketing/blob/main/04-starbucks-video-creative-performance-analysis/CASE_STUDY.md">Read the full study</a>
+        </div>
+      </div>
+      <div><div id="brief-ad" data-ad="Starbucks:13"></div><figure class="figure">
+        <img loading="lazy" src="../04-starbucks-video-creative-performance-analysis/outputs/clicks.png" width="1824" height="960" alt="Bar chart of in-video call-to-action clicks by interval for the Starbucks Seattle video. The order-ahead screen between seconds 3 and 4 drew 36 clicks. The opening three seconds drew 14.">
+        <figcaption>Source: study 04, outputs/moments.csv. Four measured intervals: 14, 36, 15 and 8 clicks.</figcaption>
+      </figure></div>
+    </div>
+  </div>
+</section>
+
 <section id="run" aria-labelledby="run-h">
   <div class="wrap">
-    <p class="kicker">How Claude Code checked the dataset</p>
-    <h2 id="run-h">Plan first, then the right model for each job</h2>
-    <p class="intro">Cheap models did the counting. The strongest model did the judging. A mid-tier model did the building. Subagents are helpers with their own instructions, and each file says which model it uses.</p>
+    <p class="kicker">3 / How I work with AI</p>
+    <h2 id="run-h">One AI does the work, another tries to prove it wrong</h2>
+    <p class="intro">Codex wrote the first version of the ten analyses. I then used Claude Code to audit them, with a cheaper model for counting and a stronger one for judgement. The rules stay the same for every study.</p>
     <ol class="timeline">
       <li>
         <span class="dot" aria-hidden="true">1</span>
         <div class="step-head"><h3>Plan</h3><span class="chip plan">Plan mode</span></div>
-        <p class="step-body">Set the order of the checks and assigned each task before editing the analyses.</p>
+        <p class="step-body">Set the order of the checks and give each task to the right model before anything is edited.</p>
       </li>
       <li>
         <span class="dot" aria-hidden="true">2</span>
-        <div class="step-head"><h3>Inventory</h3><span class="chip haiku">Haiku</span></div>
-        <p class="step-body">Counted every mention of the version 1 build tool and checked every local link. Mechanical work, so the cheapest model.</p>
-        <p class="found"><span class="num">92</span> mentions to reword. <span class="num">442</span> local links, <span class="num">0</span> broken.</p>
+        <div class="step-head"><h3>Count</h3><span class="chip haiku">Haiku</span></div>
+        <p class="step-body">Trace every number in a study to a row in a file. This is mechanical, so the cheapest model does it.</p>
       </li>
       <li>
         <span class="dot" aria-hidden="true">3</span>
-        <div class="step-head"><h3>Audit</h3><span class="chip opus">Opus</span></div>
-        <p class="step-body">Checked claims against the study CSVs and source databases.</p>
-        <p class="found">The review flagged mismatched denominators, duplicate reports and unsupported recommendations.</p>
+        <div class="step-head"><h3>Challenge</h3><span class="chip opus">Opus</span></div>
+        <p class="step-body">Look for the assumption that would reverse the recommendation.</p>
+        <p class="found">It flagged mismatched denominators, duplicate reports and recommendations the data did not support.</p>
       </li>
       <li>
         <span class="dot" aria-hidden="true">4</span>
         <div class="step-head"><h3>Rebuild</h3><span class="chip sonnet">Sonnet</span></div>
-        <p class="step-body">Rebuilt the chart system to a house style, redrew every chart, added a headline claims check to <span class="mono">verify.py</span> and built the kit.</p>
-        <p class="found">Every headline number must now trace to a CSV.</p>
+        <p class="step-body">Fix the analysis, redraw the charts and add an automatic check for the headline numbers.</p>
       </li>
       <li>
         <span class="dot" aria-hidden="true">5</span>
-        <div class="step-head"><h3>Front door</h3><span class="chip sonnet">Sonnet</span></div>
-        <p class="step-body">Wrote the README, the playbook and this page.</p>
-      </li>
-      <li>
-        <span class="dot" aria-hidden="true">6</span>
-        <div class="step-head"><h3>Consistency sweep</h3><span class="chip haiku">Haiku</span></div>
-        <p class="step-body">Made every page agree with the corrected study pages.</p>
-        <p class="found">31 wording fixes across the README, playbook, site and kit.</p>
-      </li>
-      <li>
-        <span class="dot" aria-hidden="true">7</span>
-        <div class="step-head"><h3>Final review</h3><span class="chip opus">Opus</span></div>
-        <p class="step-body">Re-checked every headline against the CSVs and each audit finding against the pages.</p>
-        <p class="found">All ten study headlines matched their CSVs.</p>
+        <div class="step-head"><h3>Re-check</h3><span class="chip opus">Haiku and Opus</span></div>
+        <p class="step-body">Compare every page with the corrected files, then review the headlines once more.</p>
+        <p class="found">All ten study headlines matched their files.</p>
       </li>
     </ol>
   </div>
 </section>
 
-<!-- AUDIT -->
 <section id="audit" class="audit" aria-labelledby="audit-h">
   <div class="wrap">
-    <p class="kicker">What the audit caught</p>
-    <h2 id="audit-h">Six findings from the campaign data</h2>
-    <p class="intro">Compare the ads in each study using the dropdown below the finding. Copy means the dataset supplies the wording without a visual.</p>
+    <p class="kicker">4 / What the checks caught</p>
+    <h2 id="audit-h">Six findings that change the decision</h2>
+    <p class="intro">Three are short films. Under each one you can play or read the ads it is about, and switch between them.</p>
+    <div class="movies" id="films">
+      <figure data-ad="Starbucks:13"><video aria-label="Starbucks click timing" playsinline controls preload="none" poster="motion/starbucks.png" src="motion/starbucks.mp4"></video><figcaption><small>04 / Starbucks &nbsp; · &nbsp; 15s</small><h3>Which shot opens the ad?</h3>One second drew 36 of 73 in-video clicks. The delivery logged 193 clicks in all, so test the shot before trusting it.<a href="https://github.com/Shotbylu/claude-code-for-marketing/blob/main/04-starbucks-video-creative-performance-analysis/CASE_STUDY.md">Read study 04</a></figcaption></figure>
+      <figure data-ad="Renault:75"><video aria-label="Renault no-show comparison" playsinline controls preload="none" poster="motion/renault.png" src="motion/renault.mp4"></video><figcaption><small>07 / Renault &nbsp; · &nbsp; 15s</small><h3>Would reminders help?</h3>Reviewed no-shows were lower in the West Midlands (5 of 39) than in Greater London (6 of 41). Reminders aim at the wrong problem, so test a clearer headline first.<a href="https://github.com/Shotbylu/claude-code-for-marketing/blob/main/07-renault-automotive-lead-to-test-drive-analysis/CASE_STUDY.md">Read study 07</a></figcaption></figure>
+      <figure data-ad="Fanout:61"><video aria-label="Fanout revised cross-posts" playsinline controls preload="none" poster="motion/fanout.png" src="motion/fanout.mp4"></video><figcaption><small>09 / Fanout &nbsp; · &nbsp; 15s</small><h3>Which report counts?</h3>The signed review cut first cross-posts from 160 to 120, and a different ad came out cheapest. Adding old and new reports together would count people twice.<a href="https://github.com/Shotbylu/claude-code-for-marketing/blob/main/09-fanout-marketing-attribution-and-reporting-audit/CASE_STUDY.md">Read study 09</a></figcaption></figure>
+    </div>
     <div class="grid g3">
-      <article class="card"><div class="body">
+      <article class="card"><div class="body" data-ad="Ramp:160">
         <span class="sev">Study 01</span>
-        <h3>Ramp attracted more qualified demo attendees</h3>
-        <p>Qualified attendees rose from 44 of 186 bookings to 100 of 145. No-show rates stayed near 19% in both groups. The new opener attracted a better fit.</p>
+        <h3>Ramp got fewer bookings and better ones</h3>
+        <p>Qualified attendees rose from 44 of 186 bookings to 100 of 145. No-show rates stayed near 19% in both groups, so the new opener drew a better fit, not better attendance.</p>
         <p class="links"><a href="https://github.com/Shotbylu/claude-code-for-marketing/blob/main/01-ramp-b2b-demo-conversion-optimisation/CASE_STUDY.md">Read study 01</a></p>
       </div></article>
-      <article class="card"><div class="body">
+      <article class="card"><div class="body" data-ad="Target:08">
         <span class="sev">Study 02</span>
-        <h3>Target's 6% late-delivery check used the wrong base</h3>
-        <p>It divides by units ordered, not net units kept. On net units all four options would exceed 6%, and about three in four ordered units did not survive cancellations and returns.</p>
-        <p class="links"><a href="https://github.com/Shotbylu/claude-code-for-marketing/blob/main/02-target-apple-product-profitability-analysis/CASE_STUDY.md">Study 02</a></p>
+        <h3>Target’s 6% late-delivery check depends on the base</h3>
+        <p>It divides late orders by units ordered. Divide by the units customers kept and all four options go over 6%, because between 69% and 76% of ordered units were cancelled or returned.</p>
+        <p class="links"><a href="https://github.com/Shotbylu/claude-code-for-marketing/blob/main/02-target-apple-product-profitability-analysis/CASE_STUDY.md">Read study 02</a></p>
       </div></article>
-      <article class="card"><div class="body">
-        <span class="sev">Study 07</span>
-        <h3>Renault's reminder aimed at the wrong cause</h3>
-        <p>Reviewed no-shows are lower in the Midlands (5 of 39, 12.8%) than in London (6 of 41, 14.6%), so the lower drive rate is not a no-show problem.</p>
-        <p class="links"><a href="https://github.com/Shotbylu/claude-code-for-marketing/blob/main/07-renault-automotive-lead-to-test-drive-analysis/CASE_STUDY.md">Study 07</a></p>
-      </div></article>
-      <article class="card"><div class="body">
-        <span class="sev">Study 09</span>
-        <h3>Fanout's 212 was never reported</h3>
-        <p>It is a stacked total. The first snapshot showed 160 first cross-posts and the signed review cut that to 120.</p>
-        <p class="links"><a href="https://github.com/Shotbylu/claude-code-for-marketing/blob/main/09-fanout-marketing-attribution-and-reporting-audit/CASE_STUDY.md">Study 09</a></p>
-      </div></article>
-      <article class="card"><div class="body">
-        <span class="sev">Study 04</span>
-        <h3>Starbucks recorded two different click totals</h3>
-        <p>The 73 are in-video CTA clicks. The delivery logged 193 in all, so the phone shot drew 18.7% of all its clicks.</p>
-        <p class="links"><a href="https://github.com/Shotbylu/claude-code-for-marketing/blob/main/04-starbucks-video-creative-performance-analysis/CASE_STUDY.md">Study 04</a></p>
-      </div></article>
-      <article class="card"><div class="body">
+      <article class="card"><div class="body" data-ad="Cursor:136">
         <span class="sev">Study 10</span>
         <h3>Cursor had already tested the proposed copy</h3>
-        <p>Ad 136 already used the suggested line. Four of 21 starters failed the test on the West Coast. Try the line on ad 137 and track failures alongside cost.</p>
+        <p>Ad 136 already used the suggested line. Four of 21 reviewed submissions failed on the West Coast. Try the line on ad 137 and track failures alongside cost.</p>
         <p class="links"><a href="https://github.com/Shotbylu/claude-code-for-marketing/blob/main/10-cursor-developer-acquisition-strategy/CASE_STUDY.md">Read study 10</a></p>
       </div></article>
     </div>
   </div>
 </section>
+<dialog id="cinema" aria-label="Film player"><button type="button">Close ×</button><div></div></dialog>
 
-<!-- STUDIES -->
 <section id="studies" aria-labelledby="studies-h">
   <div class="wrap">
-    <p class="kicker">The worked example</p>
-    <h2 id="studies-h">Ten studies, one rule: every number traces to a file</h2>
-    <p class="intro">HackerRank marketing exercises: briefs about real brands with sample data. The recommendations are proposals. No live ads were placed and no budget was spent. Every finding rests on reports without settlement dates, so none is confirmed under the strict rule.</p>
-    <div class="grid g3" id="cards"></div>
-  </div>
-</section>
-
-<!-- OVERVIEW -->
-<section id="overview" aria-labelledby="overview-h">
-  <div class="wrap">
-    <p class="kicker">All ten in one report</p>
-    <h2 id="overview-h">113 ad deliveries, one table</h2>
-    <p class="intro">The reporting table joins every delivery from the ten studies. Filter to Starbucks and then "fails" below: the Boston video cost $6 per first order (about R100), but its 12% uninstall rate broke the 10% limit.</p>
-    <figure class="figure" id="overview-fig">
-      <img src="../dashboard/overview.png" alt="Portfolio overview chart: spend and clicks across the 113 exercise deliveries in the ten studies." id="overview-img">
-      <figcaption>Source: dashboard/portfolio_results.csv. <a href="https://datastudio.google.com/reporting/4ffd2d75-999a-4e48-9619-33cc135b4428/page/tEnnC">Open the interactive Looker Studio report</a> or <a href="../dashboard/portfolio_results.csv">download the CSV</a>.</figcaption>
-    </figure>
-  </div>
-</section>
-
-<!-- EXPLORER -->
-<section id="explore" aria-labelledby="explore-h">
-  <div class="wrap">
-    <p class="kicker">Explore the data</p>
-    <h2 id="explore-h">Filter the deliveries yourself</h2>
-    <p class="intro">Live from the CSV in this repo. Choose a brand and a booking decision, then sort any column. Rand figures use a fixed, approximate R17.46 per dollar.</p>
-    <div id="explorer">
-      <div class="controls">
-        <label>Brand <select id="f-brand"><option value="">All brands</option></select></label>
-        <label>Decision <select id="f-dec"><option value="">All decisions</option></select></label>
-        <button type="button" class="reset" id="f-reset">Reset filters</button>
-      </div>
-      <p class="summary" id="summary" aria-live="polite">Loading data...</p>
-      <div class="tablewrap" tabindex="0" role="region" aria-label="Deliveries table, scrolls sideways on small screens">
-        <table id="tbl">
-          <caption class="muted" style="text-align:left;padding:10px 12px;font-size:13px">One row per ad delivery. Money in USD.</caption>
-          <thead><tr id="thead"></tr></thead>
-          <tbody id="tbody"></tbody>
-        </table>
-      </div>
-      <p class="hint">Decision key: clears means the placement qualifies for another booking under the worked examples. fails means the reviewed rate broke the limit. pending means a report was still open. ineligible means the audience was out of scope. closed means no spend capacity. zero outcomes means the latest report shows none.</p>
+    <p class="kicker">5 / Ten studies</p>
+    <h2 id="studies-h">Ten brands, one rule: every number traces to a file</h2>
+    <p class="intro">Each study answers one paid advertising question and ends with a recommendation, its limit and the next test. They use sample data about real brands. The reports carry no settlement dates, so every recommendation is a proposal, not a confirmed result.</p>
+    <div class="grid g3" id="cards">
+      <article class="card"><a class="chart" href="../01-ramp-b2b-demo-conversion-optimisation/outputs/cost.png"><img loading="lazy" src="../01-ramp-b2b-demo-conversion-optimisation/outputs/cost.png" alt="Cost per qualified attended demo for the Ramp ads" width="1824" height="960"></a>
+        <div class="body" data-ad="Ramp:160"><span class="tag">01 &middot; A/B testing</span><h3>Ramp</h3><p>The new opener cut cost per qualified attended demo by 56%, even though bookings fell.</p>
+        <p class="links"><a href="library.html?brand=Ramp">Ads and results</a><a href="https://github.com/Shotbylu/claude-code-for-marketing/blob/main/01-ramp-b2b-demo-conversion-optimisation/CASE_STUDY.md">Case study</a><a href="https://github.com/Shotbylu/claude-code-for-marketing/tree/main/01-ramp-b2b-demo-conversion-optimisation">Folder</a></p></div></article>
+      <article class="card"><a class="chart" href="../02-target-apple-product-profitability-analysis/outputs/contribution.png"><img loading="lazy" src="../02-target-apple-product-profitability-analysis/outputs/contribution.png" alt="Contribution after media for the Target Apple ads" width="1824" height="960"></a>
+        <div class="body" data-ad="Target:11"><span class="tag">02 &middot; Commercial analytics</span><h3>Target</h3><p>AirPods earned $480 (about R8,380) more after ad costs in one comparison, despite selling 48 fewer units.</p>
+        <p class="links"><a href="library.html?brand=Target">Ads and results</a><a href="https://github.com/Shotbylu/claude-code-for-marketing/blob/main/02-target-apple-product-profitability-analysis/CASE_STUDY.md">Case study</a><a href="https://github.com/Shotbylu/claude-code-for-marketing/tree/main/02-target-apple-product-profitability-analysis">Folder</a></p></div></article>
+      <article class="card"><a class="chart" href="../03-samsung-galaxy-fold8-customer-acquisition/outputs/cost.png"><img loading="lazy" src="../03-samsung-galaxy-fold8-customer-acquisition/outputs/cost.png" alt="Cost per retained order for the Samsung Fold8 ads" width="1824" height="960"></a>
+        <div class="body" data-ad="Samsung:41"><span class="tag">03 &middot; Paid media optimisation</span><h3>Samsung</h3><p>One group-chat ad cleared the 8% return limit in both states. Each cheaper alternative reached 19.05%.</p>
+        <p class="links"><a href="library.html?brand=Samsung">Ads and results</a><a href="https://github.com/Shotbylu/claude-code-for-marketing/blob/main/03-samsung-galaxy-fold8-customer-acquisition/CASE_STUDY.md">Case study</a><a href="https://github.com/Shotbylu/claude-code-for-marketing/tree/main/03-samsung-galaxy-fold8-customer-acquisition">Folder</a></p></div></article>
+      <article class="card"><a class="chart" href="../04-starbucks-video-creative-performance-analysis/outputs/clicks.png"><img loading="lazy" src="../04-starbucks-video-creative-performance-analysis/outputs/clicks.png" alt="In-video CTA clicks by interval for the Starbucks video" width="1824" height="960"></a>
+        <div class="body" data-ad="Starbucks:13"><span class="tag">04 &middot; Creative strategy</span><h3>Starbucks</h3><p>Test the order-ahead screen first. It drew 36 of the 73 in-video call-to-action clicks in a single second.</p>
+        <p class="links"><a href="library.html?brand=Starbucks">Ads and results</a><a href="https://github.com/Shotbylu/claude-code-for-marketing/blob/main/04-starbucks-video-creative-performance-analysis/CASE_STUDY.md">Case study</a><a href="https://github.com/Shotbylu/claude-code-for-marketing/tree/main/04-starbucks-video-creative-performance-analysis">Folder</a></p></div></article>
+      <article class="card"><a class="chart" href="../05-ikea-multi-market-campaign-planning/outputs/budget.png"><img loading="lazy" src="../05-ikea-multi-market-campaign-planning/outputs/budget.png" alt="Budget split for IKEA Chicago and New York" width="1824" height="960"></a>
+        <div class="body" data-ad="IKEA:03"><span class="tag">05 &middot; Budget allocation</span><h3>IKEA</h3><p>Plan $77 (about R1,340) per approved market and hold $17 (about R300).</p>
+        <p class="links"><a href="library.html?brand=IKEA">Ads and results</a><a href="https://github.com/Shotbylu/claude-code-for-marketing/blob/main/05-ikea-multi-market-campaign-planning/CASE_STUDY.md">Case study</a><a href="https://github.com/Shotbylu/claude-code-for-marketing/tree/main/05-ikea-multi-market-campaign-planning">Folder</a></p></div></article>
+      <article class="card"><a class="chart" href="../06-nvidia-b2b-lead-generation-audit/outputs/zeros.png"><img loading="lazy" src="../06-nvidia-b2b-lead-generation-audit/outputs/zeros.png" alt="The two zero results on the NVIDIA guide download dashboard" width="1824" height="960"></a>
+        <div class="body" data-ad="NVIDIA:46"><span class="tag">06 &middot; Conversion tracking</span><h3>NVIDIA</h3><p>One zero followed a completed review. The other still had four days left to run.</p>
+        <p class="links"><a href="library.html?brand=NVIDIA">Ads and results</a><a href="https://github.com/Shotbylu/claude-code-for-marketing/blob/main/06-nvidia-b2b-lead-generation-audit/CASE_STUDY.md">Case study</a><a href="https://github.com/Shotbylu/claude-code-for-marketing/tree/main/06-nvidia-b2b-lead-generation-audit">Folder</a></p></div></article>
+      <article class="card"><a class="chart" href="../07-renault-automotive-lead-to-test-drive-analysis/outputs/funnel.png"><img loading="lazy" src="../07-renault-automotive-lead-to-test-drive-analysis/outputs/funnel.png" alt="Funnel from impression to qualifying test drive for Renault" width="1824" height="960"></a>
+        <div class="body" data-ad="Renault:75"><span class="tag">07 &middot; Funnel optimisation</span><h3>Renault</h3><p>Of 46,376 impressions, 962 led to clicks and 89 to qualifying drives. Test a more specific headline.</p>
+        <p class="links"><a href="library.html?brand=Renault">Ads and results</a><a href="https://github.com/Shotbylu/claude-code-for-marketing/blob/main/07-renault-automotive-lead-to-test-drive-analysis/CASE_STUDY.md">Case study</a><a href="https://github.com/Shotbylu/claude-code-for-marketing/tree/main/07-renault-automotive-lead-to-test-drive-analysis">Folder</a></p></div></article>
+      <article class="card"><a class="chart" href="../08-linkedin-user-onboarding-campaign-analysis/outputs/activation.png"><img loading="lazy" src="../08-linkedin-user-onboarding-campaign-analysis/outputs/activation.png" alt="Activation steps for the LinkedIn onboarding campaign" width="1824" height="960"></a>
+        <div class="body" data-ad="LinkedIn:131"><span class="tag">08 &middot; Growth marketing</span><h3>LinkedIn</h3><p>A first publication cost $5.82 (about R100) in Texas and $8.15 (about R140) in New York.</p>
+        <p class="links"><a href="library.html?brand=LinkedIn">Ads and results</a><a href="https://github.com/Shotbylu/claude-code-for-marketing/blob/main/08-linkedin-user-onboarding-campaign-analysis/CASE_STUDY.md">Case study</a><a href="https://github.com/Shotbylu/claude-code-for-marketing/tree/main/08-linkedin-user-onboarding-campaign-analysis">Folder</a></p></div></article>
+      <article class="card"><a class="chart" href="../09-fanout-marketing-attribution-and-reporting-audit/outputs/outcomes.png"><img loading="lazy" src="../09-fanout-marketing-attribution-and-reporting-audit/outputs/outcomes.png" alt="Reported outcomes before and after review for Fanout" width="1824" height="960"></a>
+        <div class="body" data-ad="Fanout:61"><span class="tag">09 &middot; Data reconciliation</span><h3>Fanout</h3><p>The first snapshot showed 160 first cross-posts. The signed review cut it to 120, and a different ad came out ahead on cost.</p>
+        <p class="links"><a href="library.html?brand=Fanout">Ads and results</a><a href="https://github.com/Shotbylu/claude-code-for-marketing/blob/main/09-fanout-marketing-attribution-and-reporting-audit/CASE_STUDY.md">Case study</a><a href="https://github.com/Shotbylu/claude-code-for-marketing/tree/main/09-fanout-marketing-attribution-and-reporting-audit">Folder</a></p></div></article>
+      <article class="card"><a class="chart" href="../10-cursor-developer-acquisition-strategy/outputs/cost.png"><img loading="lazy" src="../10-cursor-developer-acquisition-strategy/outputs/cost.png" alt="Cost per first passing review for the Cursor ads" width="1824" height="960"></a>
+        <div class="body" data-ad="Cursor:136"><span class="tag">10 &middot; Performance marketing</span><h3>Cursor</h3><p>Both cheapest ads failed the quality check. The alternatives can take $152 (about R2,650).</p>
+        <p class="links"><a href="library.html?brand=Cursor">Ads and results</a><a href="https://github.com/Shotbylu/claude-code-for-marketing/blob/main/10-cursor-developer-acquisition-strategy/CASE_STUDY.md">Case study</a><a href="https://github.com/Shotbylu/claude-code-for-marketing/tree/main/10-cursor-developer-acquisition-strategy">Folder</a></p></div></article>
     </div>
   </div>
 </section>
 
+<section id="library" class="audit" aria-labelledby="library-h">
+  <div class="wrap">
+    <p class="kicker">6 / Ads library</p>
+    <h2 id="library-h">See every ad next to its results</h2>
+    <p class="intro">All 34 ads in one place, with the video or image, the copy, the cost and why each one was picked or passed over. Filter by brand, format or result.</p>
+    <div class="thumbs"><a href="library.html#ad_161"><img loading="lazy" src="../data/media/ramp/ai-cost-ownership-2699190287187759.jpg" alt="Ramp ad: AI costs. Clearer ownership. A spend card for the week."><span>Ramp #161</span></a><a href="library.html#ad_11"><img loading="lazy" src="../data/media/target/airpods-max-sound-waves-3648227128660176.jpg" alt="AirPods Max 2 headphones with colours rippling out like sound waves."><span>Target #11</span></a><a href="library.html#ad_03"><img loading="lazy" src="../data/media/ikea/wall-anchoring-family-safety-1471885648118788-preview-1642332730796213.jpg" alt="Anchoring furniture keeps homes safer. An adult steadies a tipping dresser with open drawers."><span>IKEA #03</span></a><a href="library.html#ad_46"><img loading="lazy" src="../data/media/nvidia/ai-factory-build-1713723466935127.jpg" alt="A technician fits a panel to a server rack."><span>NVIDIA #46</span></a></div>
+    <p><a class="btn primary" href="library.html">Open the ads library</a></p>
+  </div>
+</section>
 
-<!-- KIT -->
 <section id="kit" class="kit" aria-labelledby="kit-h">
   <div class="wrap">
-    <p class="kicker">Use the kit</p>
+    <p class="kicker">7 / Use the kit</p>
     <h2 id="kit-h">Everything that did the checking is in the repo</h2>
     <p class="intro">A rules file, three agents, four skills, three commands and one hook. Clone it, open it in Claude Code and try it on a study.</p>
     <div class="grid g3">
@@ -424,165 +248,62 @@ document.addEventListener('play',e=>{if(e.target.matches('video'))document.query
   </div>
 </section>
 
-
 </main>
 
-<footer>
+<footer id="contact">
   <div class="wrap">
+    <p class="kicker">Work with me</p>
+    <h2>Know which ad earns the next round of budget</h2>
+    <p class="lede">I’m Lungelo Sibisi, a paid advertising specialist in South Africa. I plan, test and check ad campaigns, with AI doing the counting and a person making the call.</p>
+    <p><a class="btn" href="https://www.linkedin.com/in/lungelo-sibisi-6745aa21b/">Message me on LinkedIn</a></p>
     <ul class="links-row">
       <li><a href="https://github.com/Shotbylu/claude-code-for-marketing">GitHub repo</a></li>
-      <li><a href="https://github.com/Shotbylu/claude-code-for-marketing/blob/main/README.md">README</a></li>
       <li><a href="https://github.com/Shotbylu/claude-code-for-marketing/blob/main/playbook/README.md">Playbook</a></li>
       <li><a href="https://github.com/Shotbylu/claude-code-for-marketing/blob/main/portfolio/README.md">Method</a></li>
+      <li><a href="https://github.com/Shotbylu/claude-code-for-marketing/blob/main/README.md">README</a></li>
     </ul>
-    <p>HackerRank exercise data. The findings describe the dataset and do not represent verified company performance. This project is independent of Anthropic and OpenAI.</p>
-    <p class="muted">The ten exercises use HackerRank sample data. Recommendations are proposals and are not business advice. Dollar figures are USD. Rand figures are approximate, at a fixed R17.46 per dollar.</p>
+    <p class="muted">The studies use HackerRank exercise data about real brands. They are practice work, not client work, and do not show real company results. No live ads were placed. Dollar figures are USD. Rand figures are approximate, at a fixed R17.46 per dollar. This is an independent project with no link to the brands shown, Anthropic or OpenAI. Trademarks and ad creative belong to their owners.</p>
   </div>
 </footer>
 
+<script src="ads-data.js?v=library1"></script>
+<script src="ads.js?v=library1"></script>
 <script>
-(function(){
-  var GH="https://github.com/Shotbylu/claude-code-for-marketing/";
-  var STUDIES=[
-    {n:"01",brand:"Ramp",skill:"A/B testing",dir:"01-ramp-b2b-demo-conversion-optimisation",img:"cost.png",alt:"Cost per qualified attended demo for the Ramp ads",find:"The new opener cut cost per qualified attended demo by 56%, even though bookings fell."},
-    {n:"02",brand:"Target",skill:"Commercial analytics",dir:"02-target-apple-product-profitability-analysis",img:"contribution.png",alt:"Contribution after media for the Target Apple ads",find:"AirPods earned $480 (about R8,380) more after ad costs in one comparison, despite selling 48 fewer units."},
-    {n:"03",brand:"Samsung",skill:"Paid media optimisation",dir:"03-samsung-galaxy-fold8-customer-acquisition",img:"cost.png",alt:"Cost per retained order for the Samsung Fold8 ads",find:"One group-chat ad cleared the 8% return limit in both states. Each cheaper alternative reached 19.05%."},
-    {n:"04",brand:"Starbucks",skill:"Creative strategy",dir:"04-starbucks-video-creative-performance-analysis",img:"clicks.png",alt:"In-video CTA clicks by interval for the Starbucks video",find:"Test the order-ahead screen first. It drew 36 of the 73 in-video call-to-action clicks in a single second."},
-    {n:"05",brand:"IKEA",skill:"Budget allocation",dir:"05-ikea-multi-market-campaign-planning",img:"budget.png",alt:"Budget split for IKEA Chicago and New York",find:"Plan $77 (about R1,340) per approved market and hold $17 (about R300)."},
-    {n:"06",brand:"NVIDIA",skill:"Conversion tracking",dir:"06-nvidia-b2b-lead-generation-audit",img:"zeros.png",alt:"The two zero results on the NVIDIA guide download dashboard",find:"One zero followed a completed review. The other still had four days left to run."},
-    {n:"07",brand:"Renault",skill:"Funnel optimisation",dir:"07-renault-automotive-lead-to-test-drive-analysis",img:"funnel.png",alt:"Funnel from impression to qualifying test drive for Renault",find:"Of 46,376 impressions, 962 led to clicks and 89 to qualifying drives. Test a more specific headline."},
-    {n:"08",brand:"LinkedIn",skill:"Growth marketing",dir:"08-linkedin-user-onboarding-campaign-analysis",img:"activation.png",alt:"Activation steps for the LinkedIn onboarding campaign",find:"A first publication cost $5.82 (about R100) in Texas and $8.15 (about R140) in New York."},
-    {n:"09",brand:"Fanout",skill:"Data reconciliation",dir:"09-fanout-marketing-attribution-and-reporting-audit",img:"outcomes.png",alt:"Reported outcomes before and after review for Fanout",find:"The first snapshot showed 160 first cross-posts. The signed review cut it to 120, and a different ad came out ahead on cost."},
-    {n:"10",brand:"Cursor",skill:"Performance marketing",dir:"10-cursor-developer-acquisition-strategy",img:"cost.png",alt:"Cost per first passing review for the Cursor ads",find:"Both cheapest ads failed the quality check. The alternatives can take $152 (about R2,650)."}
-  ];
-  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]})}
-  var cards=document.getElementById("cards");
-  cards.innerHTML=STUDIES.map(function(s){
-    return '<article class="card"><img loading="lazy" src="../'+s.dir+'/outputs/'+s.img+'" alt="'+esc(s.alt)+'" width="1824" height="960">'+
-      '<div class="body"><span class="tag">'+s.n+' &middot; '+esc(s.skill)+'</span><h3>'+esc(s.brand)+'</h3><p>'+esc(s.find)+'</p>'+
-      '<p class="links"><a href="#ads-'+esc(s.brand)+'">Delivery details</a><a href="'+GH+'blob/main/'+s.dir+'/CASE_STUDY.md">Case study</a>'+
-      '<a href="'+GH+'tree/main/'+s.dir+'">Folder</a>'+
-      '<a href="#explore" data-brand="'+esc(s.brand)+'">See rows</a></p></div></article>';
-  }).join("");
+// Old links to sections that moved to the ads library
+const moved=location.hash.match(/^#(ads|explore|overview)(?:-(.+))?$/);
+if(moved)location.replace('library.html'+(moved[2]?'?brand='+moved[2]:'')+(moved[1]==='ads'?'':'#explore'));
 
-  // missing overview image: show a plain note instead of a broken image
-  var oi=document.getElementById("overview-img");
-  oi.addEventListener("error",function(){
-    var f=document.getElementById("overview-fig");
-    f.className="figure missing";
-    f.innerHTML='<p>The overview chart has not loaded. Use the <a href="../dashboard/portfolio_results.csv">CSV</a> or the <a href="https://datastudio.google.com/reporting/4ffd2d75-999a-4e48-9619-33cc135b4428/page/tEnnC">Looker Studio report</a>.</p>';
+const player=document.querySelector('#cinema');
+if(player.showModal){
+player.querySelector('button').onclick=()=>player.close();
+player.onclose=()=>{player.querySelector('video')?.pause();player.querySelector('div').replaceChildren()};
+document.querySelectorAll('.movies video').forEach(v=>{
+const b=document.createElement('button');b.className='expand';b.setAttribute('aria-label','Play '+v.getAttribute('aria-label'));
+b.innerHTML='<img alt="" width="1280" height="720" src="'+v.poster+'"><span>▶ &nbsp; Play</span>';
+v.replaceWith(b);
+b.onclick=()=>{player.querySelector('div').replaceChildren(v);player.showModal();v.currentTime=0;v.play().catch(()=>{})}
+})
+}
+
+// after the film player, which claims every video inside .movies
+document.querySelectorAll('[data-ad]').forEach(el=>inlineAd(el,...el.dataset.ad.split(':')));
+
+// scroll progress
+const bar=document.getElementById('progress');
+function onScroll(){const h=document.documentElement,max=h.scrollHeight-h.clientHeight;bar.style.width=(max>0?100*h.scrollTop/max:0)+'%'}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+// mark the current chapter
+const links=[...document.querySelectorAll('nav a[href^="#"]')],strip=document.querySelector('.chapters .wrap');
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;
+  links.forEach(a=>{
+    const on=a.hash==='#'+e.target.id;
+    on?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current');
+    if(on&&a.closest('.chapters'))strip.scrollTo({left:a.offsetLeft-strip.clientWidth/2+a.offsetWidth/2});
   });
-
-  // scroll progress and current section
-  var bar=document.getElementById("progress");
-  function onScroll(){
-    var h=document.documentElement;var max=h.scrollHeight-h.clientHeight;
-    bar.style.width=(max>0?100*h.scrollTop/max:0)+"%";
-  }
-  window.addEventListener("scroll",onScroll,{passive:true});onScroll();
-  var links=[].slice.call(document.querySelectorAll("nav a"));
-  if("IntersectionObserver" in window){
-    var io=new IntersectionObserver(function(es){
-      es.forEach(function(e){
-        if(e.isIntersecting){links.forEach(function(a){a.removeAttribute("aria-current")});
-          var a=document.querySelector('nav a[href="#'+e.target.id+'"]');if(a)a.setAttribute("aria-current","true");}
-      });
-    },{rootMargin:"-45% 0px -50% 0px"});
-    ["run","audit","studies","explore","kit"].forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el)});
-  }
-
-  // CSV parser that handles quoted commas and newlines
-  function parseCSV(t){
-    var rows=[],row=[],f="",q=false,i=0,c;
-    t=t.replace(/^﻿/,"");
-    for(;i<t.length;i++){
-      c=t[i];
-      if(q){ if(c==='"'){ if(t[i+1]==='"'){f+='"';i++} else q=false } else f+=c; }
-      else if(c==='"') q=true;
-      else if(c===","){row.push(f);f=""}
-      else if(c==="\n"||c==="\r"){ if(c==="\r"&&t[i+1]==="\n")i++; row.push(f);f="";if(row.length>1||row[0]!=="")rows.push(row);row=[]; }
-      else f+=c;
-    }
-    if(f!==""||row.length){row.push(f);rows.push(row)}
-    return rows;
-  }
-
-  var COLS=[
-    {k:"study",h:"Study",num:true,fmt:function(v){return v}},
-    {k:"brand",h:"Brand"},
-    {k:"region",h:"Region"},
-    {k:"ad_id",h:"Ad"},
-    {k:"spend_usd",h:"Spend (USD)",num:true,fmt:function(v){return v===""?"":"$"+Number(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})}},
-    {k:"clicks",h:"Clicks",num:true,fmt:function(v){return v===""?"":Number(v).toLocaleString("en-US")}},
-    {k:"reported_outcomes",h:"Outcomes",num:true,fmt:function(v){return v===""?"none":Number(v).toLocaleString("en-US")}},
-    {k:"cost_per_outcome_usd",h:"Cost per outcome (USD)",num:true,fmt:function(v){return v===""?"n/a":"$"+Number(v).toFixed(2)}},
-    {k:"quality_pct",h:"Quality %",num:true,fmt:function(v){return v===""?"n/a":Number(v).toFixed(1)+"%"}},
-    {k:"quality_limit_pct",h:"Limit %",num:true,fmt:function(v){return v===""?"n/a":Number(v)+"%"}},
-    {k:"decision",h:"Decision"}
-  ];
-  var data=[],view=[],sortKey=null,sortDir=1;
-  var $=function(id){return document.getElementById(id)};
-  var thead=$("thead"),tbody=$("tbody"),summary=$("summary"),fb=$("f-brand"),fd=$("f-dec");
-
-  function fail(){
-    $("explorer").innerHTML='<div class="msg" role="alert"><strong>The data table could not load.</strong> This page reads ../dashboard/portfolio_results.csv, which the browser could not fetch (this happens when the page is opened as a local file). <a href="../dashboard/portfolio_results.csv">Open the CSV directly</a> or view the <a href="'+GH+'blob/main/dashboard/portfolio_results.csv">file on GitHub</a>.</div>';
-  }
-  function head(){
-    thead.innerHTML=COLS.map(function(c){
-      return '<th scope="col" class="'+(c.num?"num":"")+'" data-k="'+c.k+'" aria-sort="none"><button type="button">'+c.h+'</button></th>';
-    }).join("");
-    [].forEach.call(thead.querySelectorAll("th"),function(th){
-      th.querySelector("button").addEventListener("click",function(){
-        var k=th.getAttribute("data-k");
-        if(sortKey===k)sortDir=-sortDir;else{sortKey=k;sortDir=1}
-        render();
-      });
-    });
-  }
-  function cmp(a,b){
-    var x=a[sortKey],y=b[sortKey];
-    var nx=x===""?null:Number(x),ny=y===""?null:Number(y);
-    var numeric=!isNaN(nx)&&!isNaN(ny)&&!(nx===null&&ny===null&&x!==y);
-    if(numeric){ if(nx===null)return 1; if(ny===null)return -1; return (nx-ny)*sortDir; }
-    return String(x).localeCompare(String(y))*sortDir;
-  }
-  function render(){
-    var b=fb.value,d=fd.value;
-    view=data.filter(function(r){return (!b||r.brand===b)&&(!d||r.decision===d)});
-    if(sortKey)view.sort(cmp);
-    [].forEach.call(thead.querySelectorAll("th"),function(th){
-      th.setAttribute("aria-sort",th.getAttribute("data-k")===sortKey?(sortDir===1?"ascending":"descending"):"none");
-    });
-    tbody.innerHTML=view.map(function(r){
-      return "<tr>"+COLS.map(function(c){
-        var v=r[c.k],t=c.fmt?c.fmt(v):esc(v);
-        if(c.k==="decision"){var cls=v==="clears"?"clears":v==="fails"?"fails":"other";t='<span class="dec '+cls+'">'+esc(v)+"</span>"}
-        return '<td class="'+(c.num?"num":"")+'">'+t+"</td>";
-      }).join("")+"</tr>";
-    }).join("");
-    var sp=0,cl=0,zr=0;view.forEach(function(r){sp+=Number(r.spend_usd)||0;cl+=Number(r.clicks)||0;zr+=Number(r.spend_zar)||0});
-    summary.innerHTML=view.length?'<b>'+view.length+"</b> deliveries &middot; <b>$"+sp.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+"</b> spend (about R"+Math.round(zr).toLocaleString("en-US")+") &middot; <b>"+cl.toLocaleString("en-US")+"</b> clicks":"No deliveries match these filters.";
-  }
-  function fill(sel,vals){vals.forEach(function(v){var o=document.createElement("option");o.value=o.textContent=v;sel.appendChild(o)})}
-
-  (location.protocol==="file:"?Promise.resolve({ok:true,text:()=>"study,brand,core_skill,case_id,region,platform,channel,audience,ad_id,spend_usd,impressions,clicks,reported_outcomes,cost_per_outcome_usd,quality_pct,quality_limit_pct,passes_quality,cost_rank,decision,ctr_pct,planned_budget_usd,spend_zar,cost_per_outcome_zar,planned_budget_zar\n1,Ramp,A/B testing,case_250,Northeast,LinkedIn,linkedin_feed,Finance leads trying to trace AI charges to teams,ad_161,291.06,19584,958,75.0,3.8808,19.090909,20,1.0,1.0,clears,4.89,130.0,5081.91,67.76,2269.8\n1,Ramp,A/B testing,case_250,Northeast,LinkedIn,linkedin_feed,Finance leads trying to trace AI charges to teams,ad_54,291.06,19584,751,33.0,8.82,18.75,20,1.0,2.0,clears,3.83,0.0,5081.91,154.0,0.0\n1,Ramp,A/B testing,case_250,West Coast,LinkedIn,linkedin_feed,Finance leads trying to trace AI charges to teams,ad_55,247.41,17533,894,90.0,2.749,19.54023,20,1.0,1.0,ineligible,5.1,0.0,4319.78,48.0,0.0\n1,Ramp,A/B testing,case_48,Northeast,LinkedIn,linkedin_feed,Finance leads trying to trace AI charges to teams,ad_160,342.36,23827,1442,100.0,3.4236,19.2,20,1.0,1.0,clears,6.05,130.0,5977.61,59.78,2269.8\n1,Ramp,A/B testing,case_48,Northeast,LinkedIn,linkedin_feed,Finance leads trying to trace AI charges to teams,ad_54,342.36,23827,1033,44.0,7.7809091,18.75,20,1.0,2.0,clears,4.34,0.0,5977.61,135.85,0.0\n1,Ramp,A/B testing,case_48,West Coast,LinkedIn,linkedin_feed,Finance leads trying to trace AI charges to teams,ad_55,291.0,15805,1274,120.0,2.425,19.54023,20,1.0,1.0,ineligible,8.06,0.0,5080.86,42.34,0.0\n2,Target,Commercial analytics,case_03,Chicago,Instagram,instagram_reels,eligible holiday gift shoppers,ad_11,64.0,6941,169,27.0,2.3703704,18.181818,6,0.0,1.0,ineligible,2.43,0.0,1117.44,41.39,0.0\n2,Target,Commercial analytics,case_03,Chicago,Instagram,instagram_reels,eligible holiday gift shoppers,ad_09,64.0,6139,159,26.0,2.4615385,3.7037037,6,1.0,2.0,ineligible,2.59,0.0,1117.44,42.98,0.0\n2,Target,Commercial analytics,case_03,Chicago,Instagram,instagram_reels,eligible holiday gift shoppers,ad_08,64.0,4992,184,22.0,2.9090909,4.3478261,6,1.0,3.0,ineligible,3.69,0.0,1117.44,50.79,0.0\n2,Target,Commercial analytics,case_03,Chicago,Instagram,instagram_reels,eligible holiday gift shoppers,ad_07,64.0,6057,158,19.0,3.3684211,5.0,6,1.0,4.0,ineligible,2.61,0.0,1117.44,58.81,0.0\n2,Target,Commercial analytics,case_03,Chicago,Instagram,instagram_reels,eligible holiday gift shoppers,ad_06,64.0,9256,97,15.0,4.2666667,6.25,6,0.0,5.0,ineligible,1.05,0.0,1117.44,74.5,0.0\n2,Target,Commercial analytics,case_03,Twin Cities,Facebook,facebook_feed,eligible holiday gift shoppers,ad_08,64.0,7650,120,17.0,3.7647059,19.047619,6,0.0,1.0,closed,1.57,0.0,1117.44,65.73,0.0\n2,Target,Commercial analytics,case_03,Twin Cities,Facebook,facebook_feed,eligible holiday gift shoppers,ad_06,64.0,8098,94,14.0,4.5714286,6.6666667,6,0.0,2.0,closed,1.16,0.0,1117.44,79.82,0.0\n2,Target,Commercial analytics,case_03,Twin Cities,Facebook,facebook_feed,eligible holiday gift shoppers,ad_11,64.0,7565,116,11.0,5.8181818,,6,,3.0,closed,1.53,0.0,1117.44,101.59,0.0\n2,Target,Commercial analytics,case_03,Twin Cities,Facebook,facebook_feed,eligible holiday gift shoppers,ad_09,64.0,8817,84,8.0,8.0,11.111111,6,0.0,4.0,closed,0.95,0.0,1117.44,139.68,0.0\n2,Target,Commercial analytics,case_03,Twin Cities,Facebook,facebook_feed,eligible holiday gift shoppers,ad_07,64.0,6153,110,6.0,10.666667,14.285714,6,0.0,5.0,closed,1.79,0.0,1117.44,186.24,0.0\n2,Target,Commercial analytics,case_03,Twin Cities,Instagram,instagram_reels,eligible holiday gift shoppers,ad_11,64.0,8940,105,29.0,2.2068966,19.444444,6,0.0,1.0,ineligible,1.17,0.0,1117.44,38.53,0.0\n2,Target,Commercial analytics,case_03,Twin Cities,Instagram,instagram_reels,eligible holiday gift shoppers,ad_08,64.0,8574,107,26.0,2.4615385,3.7037037,6,1.0,2.0,ineligible,1.25,0.0,1117.44,42.98,0.0\n2,Target,Commercial analytics,case_03,Twin Cities,Instagram,instagram_reels,eligible holiday gift shoppers,ad_09,64.0,9094,194,22.0,2.9090909,4.3478261,6,1.0,3.0,ineligible,2.13,0.0,1117.44,50.79,0.0\n2,Target,Commercial analytics,case_03,Twin Cities,Instagram,instagram_reels,eligible holiday gift shoppers,ad_06,64.0,5101,172,20.0,3.2,4.7619048,6,1.0,4.0,ineligible,3.37,0.0,1117.44,55.87,0.0\n2,Target,Commercial analytics,case_03,Twin Cities,Instagram,instagram_reels,eligible holiday gift shoppers,ad_07,64.0,8737,186,17.0,3.7647059,5.5555556,6,1.0,5.0,ineligible,2.13,0.0,1117.44,65.73,0.0\n2,Target,Commercial analytics,case_03,Chicago,Facebook,facebook_feed,eligible holiday gift shoppers,ad_08,64.0,7734,152,19.0,3.3684211,17.391304,6,0.0,1.0,fails,1.97,0.0,1117.44,58.81,0.0\n2,Target,Commercial analytics,case_03,Chicago,Facebook,facebook_feed,eligible holiday gift shoppers,ad_06,64.0,7263,71,15.0,4.2666667,4.1666667,6,1.0,2.0,clears,0.98,73.0,1117.44,74.5,1274.58\n2,Target,Commercial analytics,case_03,Chicago,Facebook,facebook_feed,eligible holiday gift shoppers,ad_11,64.0,5053,108,13.0,4.9230769,,6,,3.0,pending,2.14,0.0,1117.44,85.96,0.0\n2,Target,Commercial analytics,case_03,Chicago,Facebook,facebook_feed,eligible holiday gift shoppers,ad_09,64.0,8154,116,9.0,7.1111111,10.0,6,0.0,4.0,fails,1.42,0.0,1117.44,124.16,0.0\n2,Target,Commercial analytics,case_03,Chicago,Facebook,facebook_feed,eligible holiday gift shoppers,ad_07,64.0,5946,65,5.0,12.8,16.666667,6,0.0,5.0,fails,1.09,0.0,1117.44,223.49,0.0\n2,Target,Commercial analytics,case_36,Twin Cities,Instagram,instagram_feed,Holiday shoppers browsing Apple gifts at Target,ad_09,1340.64,103491,3537,280.0,4.788,3.6144578,6,1.0,1.0,clears,3.42,125.0,23407.57,83.6,2182.5\n2,Target,Commercial analytics,case_36,Twin Cities,Instagram,instagram_feed,Holiday shoppers browsing Apple gifts at Target,ad_11,1340.64,82667,1967,224.0,5.985,3.8461538,6,1.0,2.0,clears,2.38,0.0,23407.57,104.5,0.0\n2,Target,Commercial analytics,case_532,Twin Cities,Instagram,instagram_feed,Holiday shoppers browsing Apple gifts at Target,ad_09,1261.56,100093,2542,240.0,5.2565,3.6144578,6,1.0,1.0,clears,2.54,0.0,22026.84,91.78,0.0\n2,Target,Commercial analytics,case_532,Twin Cities,Instagram,instagram_feed,Holiday shoppers browsing Apple gifts at Target,ad_11,1261.56,65364,1934,192.0,6.570625,3.8461538,6,1.0,2.0,clears,2.96,125.0,22026.84,114.72,2182.5\n3,Samsung,Paid media optimisation,case_10,Seoul,Facebook,facebook_feed,working professionals considering a foldable phone,ad_45,59.0,6433,112,26.0,2.2692308,18.75,8,0.0,1.0,ineligible,1.74,0.0,1030.14,39.62,0.0\n3,Samsung,Paid media optimisation,case_10,Seoul,Facebook,facebook_feed,working professionals considering a foldable phone,ad_41,61.0,4055,135,20.0,3.05,4.7619048,8,1.0,2.0,ineligible,3.33,0.0,1065.06,53.25,0.0\n3,Samsung,Paid media optimisation,case_10,Seoul,Facebook,facebook_feed,working professionals considering a foldable phone,ad_43,68.0,3150,138,22.0,3.0909091,4.3478261,8,1.0,3.0,ineligible,4.38,0.0,1187.28,53.97,0.0\n3,Samsung,Paid media optimisation,case_10,Seoul,Facebook,facebook_feed,working professionals considering a foldable phone,ad_42,54.0,8767,105,17.0,3.1764706,5.5555556,8,1.0,4.0,ineligible,1.2,0.0,942.84,55.46,0.0\n3,Samsung,Paid media optimisation,case_10,Texas,Facebook,facebook_feed,eligible phone switcher households,ad_43,62.0,5714,152,17.0,3.6470588,19.047619,8,0.0,1.0,fails,2.66,0.0,1082.52,63.68,0.0\n3,Samsung,Paid media optimisation,case_10,Texas,Facebook,facebook_feed,eligible phone switcher households,ad_41,64.0,7612,147,13.0,4.9230769,7.1428571,8,1.0,2.0,clears,1.93,74.0,1117.44,85.96,1292.04\n3,Samsung,Paid media optimisation,case_10,Texas,Facebook,facebook_feed,eligible phone switcher households,ad_42,59.0,4516,107,7.0,8.4285714,12.5,8,0.0,3.0,fails,2.37,0.0,1030.14,147.16,0.0\n3,Samsung,Paid media optimisation,case_10,Texas,Facebook,facebook_feed,eligible phone switcher households,ad_45,77.0,5751,104,9.0,8.5555556,,8,,4.0,pending,1.81,0.0,1344.42,149.38,0.0\n3,Samsung,Paid media optimisation,case_10,California,Facebook,facebook_feed,eligible phone switcher households,ad_42,52.0,6502,98,17.0,3.0588235,19.047619,8,0.0,1.0,fails,1.51,0.0,907.92,53.41,0.0\n3,Samsung,Paid media optimisation,case_10,California,Facebook,facebook_feed,eligible phone switcher households,ad_41,64.0,3071,154,14.0,4.5714286,6.6666667,8,1.0,2.0,clears,5.01,103.0,1117.44,79.82,1798.38\n3,Samsung,Paid media optimisation,case_10,California,Facebook,facebook_feed,eligible phone switcher households,ad_43,66.0,3166,147,9.0,7.3333333,,8,,3.0,pending,4.64,0.0,1152.36,128.04,0.0\n3,Samsung,Paid media optimisation,case_10,California,Facebook,facebook_feed,eligible phone switcher households,ad_45,62.0,9180,116,6.0,10.333333,14.285714,8,0.0,4.0,fails,1.26,0.0,1082.52,180.42,0.0\n3,Samsung,Paid media optimisation,case_10,Sydney,Facebook,facebook_feed,mobile shoppers comparing foldable phones for work and travel,ad_41,56.0,5392,175,27.0,2.0740741,18.181818,8,0.0,1.0,ineligible,3.25,0.0,977.76,36.21,0.0\n3,Samsung,Paid media optimisation,case_10,Sydney,Facebook,facebook_feed,mobile shoppers comparing foldable phones for work and travel,ad_45,67.0,5586,142,22.0,3.0454545,4.3478261,8,1.0,2.0,ineligible,2.54,0.0,1169.82,53.17,0.0\n3,Samsung,Paid media optimisation,case_10,Sydney,Facebook,facebook_feed,mobile shoppers comparing foldable phones for work and travel,ad_43,63.0,7583,141,20.0,3.15,4.7619048,8,1.0,3.0,ineligible,1.86,0.0,1099.98,55.0,0.0\n3,Samsung,Paid media optimisation,case_10,Sydney,Facebook,facebook_feed,mobile shoppers comparing foldable phones for work and travel,ad_42,58.0,5455,172,18.0,3.2222222,5.2631579,8,1.0,4.0,ineligible,3.15,0.0,1012.68,56.26,0.0\n4,Starbucks,Creative strategy,case_01,Boston,Facebook,facebook_feed,new eligible iPhone customers,ad_13,72.0,6400,168,12.0,6.0,12.0,10,0.0,1.0,fails,2.62,0.0,1257.12,104.76,0.0\n4,Starbucks,Creative strategy,case_01,Boston,Facebook,facebook_feed,new eligible iPhone customers,ad_12,72.0,6400,132,8.0,9.0,4.0,10,1.0,2.0,clears,2.06,55.0,1257.12,157.14,960.3\n4,Starbucks,Creative strategy,case_01,Seattle,Facebook,facebook_feed,new eligible iPhone customers,ad_13,90.0,7550,193,15.0,6.0,3.3333333,10,1.0,1.0,clears,2.56,110.0,1571.4,104.76,1920.6\n4,Starbucks,Creative strategy,case_01,Seattle,Facebook,facebook_feed,new eligible iPhone customers,ad_12,90.0,7430,151,9.0,10.0,,10,,2.0,pending,2.03,0.0,1571.4,174.6,0.0\n5,IKEA,Budget allocation,case_02,Chicago,Facebook,facebook_feed,eligible dresser owners,ad_03,63.0,3964,106,30.0,2.1,18.918919,8,0.0,1.0,ineligible,2.67,0.0,1099.98,36.67,0.0\n5,IKEA,Budget allocation,case_02,Chicago,Facebook,facebook_feed,eligible dresser owners,ad_02,75.0,5361,133,27.0,2.7777778,3.5714286,8,1.0,2.0,ineligible,2.48,0.0,1309.5,48.5,0.0\n5,IKEA,Budget allocation,case_02,Chicago,Facebook,facebook_feed,eligible dresser owners,ad_05,68.0,6247,133,24.0,2.8333333,4.0,8,1.0,3.0,ineligible,2.13,0.0,1187.28,49.47,0.0\n5,IKEA,Budget allocation,case_02,Chicago,Facebook,facebook_feed,eligible dresser owners,ad_04,59.0,3041,157,19.0,3.1052632,5.0,8,1.0,4.0,ineligible,5.16,0.0,1030.14,54.22,0.0\n5,IKEA,Budget allocation,case_02,Chicago,Facebook,facebook_feed,eligible dresser owners,ad_01,68.0,3827,107,21.0,3.2380952,4.5454545,8,1.0,5.0,ineligible,2.8,0.0,1187.28,56.54,0.0\n5,IKEA,Budget allocation,case_02,Chicago,Facebook,facebook_feed,eligible dresser owners,ad_05,72.0,8619,143,20.0,3.6,20.0,8,0.0,1.0,fails,1.66,0.0,1257.12,62.86,0.0\n5,IKEA,Budget allocation,case_02,Chicago,Facebook,facebook_feed,eligible dresser owners,ad_04,75.0,8601,98,19.0,3.9473684,5.0,8,1.0,2.0,clears,1.14,77.0,1309.5,68.92,1344.42\n5,IKEA,Budget allocation,case_02,Chicago,Facebook,facebook_feed,eligible dresser owners,ad_01,62.0,7340,100,13.0,4.7692308,7.1428571,8,1.0,3.0,clears,1.36,0.0,1082.52,83.27,0.0\n5,IKEA,Budget allocation,case_02,Chicago,Facebook,facebook_feed,eligible dresser owners,ad_02,82.0,4254,133,16.0,5.125,,8,,4.0,pending,3.13,0.0,1431.72,89.48,0.0\n5,IKEA,Budget allocation,case_02,Chicago,Facebook,facebook_feed,eligible dresser owners,ad_03,58.0,9217,137,10.0,5.8,9.0909091,8,0.0,5.0,fails,1.49,0.0,1012.68,101.27,0.0\n5,IKEA,Budget allocation,case_02,New York City,Facebook,facebook_feed,eligible dresser owners,ad_05,52.0,5020,129,19.0,2.7368421,5.0,8,1.0,1.0,clears,2.57,77.0,907.92,47.79,1344.42\n5,IKEA,Budget allocation,case_02,New York City,Facebook,facebook_feed,eligible dresser owners,ad_02,68.0,6611,108,21.0,3.2380952,19.230769,8,0.0,2.0,fails,1.63,0.0,1187.28,56.54,0.0\n5,IKEA,Budget allocation,case_02,New York City,Facebook,facebook_feed,eligible dresser owners,ad_03,65.0,8339,131,13.0,5.0,7.1428571,8,1.0,3.0,clears,1.57,0.0,1134.9,87.3,0.0\n5,IKEA,Budget allocation,case_02,New York City,Facebook,facebook_feed,eligible dresser owners,ad_04,82.0,5987,95,16.0,5.125,,8,,4.0,pending,1.59,0.0,1431.72,89.48,0.0\n5,IKEA,Budget allocation,case_02,New York City,Facebook,facebook_feed,eligible dresser owners,ad_01,79.0,8754,118,8.0,9.875,11.111111,8,0.0,5.0,fails,1.35,0.0,1379.34,172.42,0.0\n5,IKEA,Budget allocation,case_02,Stockholm,Facebook,facebook_feed,apartment residents researching furniture installation,ad_02,53.0,7701,149,26.0,2.0384615,3.7037037,8,1.0,1.0,ineligible,1.93,0.0,925.38,35.59,0.0\n5,IKEA,Budget allocation,case_02,Stockholm,Facebook,facebook_feed,apartment residents researching furniture installation,ad_05,57.0,7064,171,27.0,2.1111111,3.5714286,8,1.0,2.0,ineligible,2.42,0.0,995.22,36.86,0.0\n5,IKEA,Budget allocation,case_02,Stockholm,Facebook,facebook_feed,apartment residents researching furniture installation,ad_01,70.0,3945,179,30.0,2.3333333,18.918919,8,0.0,3.0,ineligible,4.54,0.0,1222.2,40.74,0.0\n5,IKEA,Budget allocation,case_02,Stockholm,Facebook,facebook_feed,apartment residents researching furniture installation,ad_04,60.0,5073,146,23.0,2.6086957,4.1666667,8,1.0,4.0,ineligible,2.88,0.0,1047.6,45.55,0.0\n5,IKEA,Budget allocation,case_02,Stockholm,Facebook,facebook_feed,apartment residents researching furniture installation,ad_03,50.0,9095,141,19.0,2.6315789,5.0,8,1.0,5.0,ineligible,1.55,0.0,873.0,45.95,0.0\n6,NVIDIA,Conversion tracking,case_260,Northeast,Facebook,facebook_feed,Infrastructure teams pricing their first DGX deployment,ad_46,160.35,16150,821,,,5.5172414,8,1.0,,pending,5.08,0.0,2799.71,,0.0\n6,NVIDIA,Conversion tracking,case_260,Northeast,Facebook,facebook_feed,Infrastructure teams pricing their first DGX deployment,ad_47,190.41,15498,547,36.0,5.2891667,5.3097345,8,1.0,1.0,clears,3.53,60.0,3324.56,92.35,1047.6\n6,NVIDIA,Conversion tracking,case_260,West Coast,Facebook,facebook_feed,Infrastructure teams pricing their first DGX deployment,ad_46,80.16,8133,668,6.0,13.36,5.1724138,8,1.0,1.0,ineligible,8.21,0.0,1399.59,233.27,0.0\n6,NVIDIA,Conversion tracking,case_55,Northeast,Facebook,facebook_feed,Infrastructure teams pricing their first DGX deployment,ad_46,266.9,36034,1558,0.0,,5.5172414,8,1.0,,zero outcomes,4.32,0.0,4660.07,,0.0\n6,NVIDIA,Conversion tracking,case_55,Northeast,Facebook,facebook_feed,Infrastructure teams pricing their first DGX deployment,ad_47,316.95,29469,1058,60.0,5.2825,5.3097345,8,1.0,1.0,clears,3.59,60.0,5533.95,92.23,1047.6\n6,NVIDIA,Conversion tracking,case_55,West Coast,Facebook,facebook_feed,Infrastructure teams pricing their first DGX deployment,ad_46,133.45,15453,1250,10.0,13.345,5.1724138,8,1.0,1.0,ineligible,8.09,0.0,2330.04,233.0,0.0\n7,Renault,Funnel optimisation,case_18,West Midlands,Facebook,facebook_feed,eligible owner-operators and small fleets,ad_76,50.0,6669,94,13.0,3.8461538,7.1428571,18,1.0,1.0,clears,1.41,78.0,873.0,67.15,1361.88\n7,Renault,Funnel optimisation,case_18,West Midlands,Facebook,facebook_feed,eligible owner-operators and small fleets,ad_79,79.0,4435,102,15.0,5.2666667,16.666667,18,1.0,2.0,clears,2.3,0.0,1379.34,91.96,0.0\n7,Renault,Funnel optimisation,case_18,West Midlands,Facebook,facebook_feed,eligible owner-operators and small fleets,ad_75,78.0,3757,122,10.0,7.8,,18,,3.0,pending,3.25,0.0,1361.88,136.19,0.0\n7,Renault,Funnel optimisation,case_18,West Midlands,Facebook,facebook_feed,eligible owner-operators and small fleets,ad_80,71.0,7408,139,6.0,11.833333,14.285714,18,1.0,4.0,clears,1.88,0.0,1239.66,206.61,0.0\n7,Renault,Funnel optimisation,case_18,Greater London,Facebook,facebook_feed,eligible owner-operators and small fleets,ad_80,72.0,7256,124,16.0,4.5,20.0,18,0.0,1.0,fails,1.71,0.0,1257.12,78.57,0.0\n7,Renault,Funnel optimisation,case_18,Greater London,Facebook,facebook_feed,eligible owner-operators and small fleets,ad_75,71.0,6523,149,12.0,5.9166667,7.6923077,18,1.0,2.0,clears,2.28,68.0,1239.66,103.31,1187.28\n7,Renault,Funnel optimisation,case_18,Greater London,Facebook,facebook_feed,eligible owner-operators and small fleets,ad_76,67.0,6381,128,10.0,6.7,,18,,3.0,pending,2.01,0.0,1169.82,116.98,0.0\n7,Renault,Funnel optimisation,case_18,Greater London,Facebook,facebook_feed,eligible owner-operators and small fleets,ad_79,77.0,3947,104,7.0,11.0,12.5,18,1.0,4.0,clears,2.63,0.0,1344.42,192.06,0.0\n7,Renault,Funnel optimisation,case_18,Rotterdam,Instagram,instagram_reels,small logistics operators evaluating electric vans,ad_79,51.0,7772,182,25.0,2.04,19.354839,18,0.0,1.0,ineligible,2.34,0.0,890.46,35.62,0.0\n7,Renault,Funnel optimisation,case_18,Rotterdam,Instagram,instagram_reels,small logistics operators evaluating electric vans,ad_75,50.0,7095,156,22.0,2.2727273,4.3478261,18,1.0,2.0,ineligible,2.2,0.0,873.0,39.68,0.0\n7,Renault,Funnel optimisation,case_18,Rotterdam,Instagram,instagram_reels,small logistics operators evaluating electric vans,ad_80,58.0,4495,175,19.0,3.0526316,5.0,18,1.0,3.0,ineligible,3.89,0.0,1012.68,53.3,0.0\n7,Renault,Funnel optimisation,case_18,Rotterdam,Instagram,instagram_reels,small logistics operators evaluating electric vans,ad_76,66.0,4310,120,16.0,4.125,5.8823529,18,1.0,4.0,ineligible,2.78,0.0,1152.36,72.02,0.0\n7,Renault,Funnel optimisation,case_18,Lyon,Instagram,instagram_reels,fleet managers at municipal services and facility contractors,ad_80,62.0,9243,156,26.0,2.3846154,18.75,18,0.0,1.0,ineligible,1.69,0.0,1082.52,41.64,0.0\n7,Renault,Funnel optimisation,case_18,Lyon,Instagram,instagram_reels,fleet managers at municipal services and facility contractors,ad_79,67.0,8367,115,23.0,2.9130435,4.1666667,18,1.0,2.0,ineligible,1.37,0.0,1169.82,50.86,0.0\n7,Renault,Funnel optimisation,case_18,Lyon,Instagram,instagram_reels,fleet managers at municipal services and facility contractors,ad_76,55.0,5993,108,17.0,3.2352941,5.5555556,18,1.0,3.0,ineligible,1.8,0.0,960.3,56.49,0.0\n7,Renault,Funnel optimisation,case_18,Lyon,Instagram,instagram_reels,fleet managers at municipal services and facility contractors,ad_75,65.0,5232,112,19.0,3.4210526,5.0,18,1.0,4.0,ineligible,2.14,0.0,1134.9,59.73,0.0\n8,LinkedIn,Growth marketing,case_207,Texas,LinkedIn,linkedin_feed,New advertiser teams who opened the setup checklist,ad_131,733.8,38708,1106,126.0,5.8238095,8.3333333,10,1.0,1.0,clears,2.86,70.0,12812.15,101.68,1222.2\n8,LinkedIn,Growth marketing,case_207,New York,LinkedIn,linkedin_feed,New advertiser teams who opened the setup checklist,ad_132,733.8,59586,1833,90.0,8.1533333,6.9444444,10,1.0,1.0,clears,3.08,35.0,12812.15,142.36,611.1\n9,Fanout,Data reconciliation,case_135,US Eastern,Fanout,composer_setup_prompt,New workspaces preparing a first announcement for two channels,ad_61,388.88,41322,1423,68.0,5.7188235,9.3023256,12,1.0,1.0,clears,3.44,135.0,6789.84,99.85,2357.1\n9,Fanout,Data reconciliation,case_135,US Eastern,Fanout,composer_setup_prompt,New workspaces preparing a first announcement for two channels,ad_58,388.88,42903,1363,52.0,7.4784615,9.375,12,1.0,2.0,clears,3.18,0.0,6789.84,130.57,0.0\n9,Fanout,Data reconciliation,case_135,Sydney,Fanout,composer_setup_prompt,New workspaces preparing a first announcement for two channels,ad_58,388.88,36384,896,112.0,3.4721429,9.8214286,12,1.0,1.0,ineligible,2.46,0.0,6789.84,60.62,0.0\n10,Cursor,Performance marketing,case_30,Singapore,Facebook,facebook_feed,internal developer-tooling and platform engineering teams,ad_137,53.0,5883,111,29.0,1.8275862,19.444444,16,0.0,1.0,ineligible,1.89,0.0,925.38,31.91,0.0\n10,Cursor,Performance marketing,case_30,Singapore,Facebook,facebook_feed,internal developer-tooling and platform engineering teams,ad_135,55.0,5419,131,26.0,2.1153846,3.7037037,16,1.0,2.0,ineligible,2.42,0.0,960.3,36.93,0.0\n10,Cursor,Performance marketing,case_30,Singapore,Facebook,facebook_feed,internal developer-tooling and platform engineering teams,ad_138,52.0,4962,191,19.0,2.7368421,5.0,16,1.0,3.0,ineligible,3.85,0.0,907.92,47.79,0.0\n10,Cursor,Performance marketing,case_30,Singapore,Facebook,facebook_feed,internal developer-tooling and platform engineering teams,ad_136,75.0,5985,157,21.0,3.5714286,4.5454545,16,1.0,4.0,ineligible,2.62,0.0,1309.5,62.36,0.0\n10,Cursor,Performance marketing,case_30,Munich,Facebook,facebook_feed,software teams reviewing embedded systems code,ad_135,55.0,3470,195,28.0,1.9642857,20.0,16,0.0,1.0,ineligible,5.62,0.0,960.3,34.3,0.0\n10,Cursor,Performance marketing,case_30,Munich,Facebook,facebook_feed,software teams reviewing embedded systems code,ad_138,61.0,8950,133,24.0,2.5416667,4.0,16,1.0,2.0,ineligible,1.49,0.0,1065.06,44.38,0.0\n10,Cursor,Performance marketing,case_30,Munich,Facebook,facebook_feed,software teams reviewing embedded systems code,ad_137,82.0,5312,166,23.0,3.5652174,4.1666667,16,1.0,3.0,ineligible,3.12,0.0,1431.72,62.25,0.0\n10,Cursor,Performance marketing,case_30,Munich,Facebook,facebook_feed,software teams reviewing embedded systems code,ad_136,74.0,5490,139,20.0,3.7,4.7619048,16,1.0,4.0,ineligible,2.53,0.0,1292.04,64.6,0.0\n10,Cursor,Performance marketing,case_30,Northeast,Facebook,facebook_feed,eligible developers using the starter repo,ad_135,66.0,2911,74,17.0,3.8823529,19.047619,16,0.0,1.0,fails,2.54,0.0,1152.36,67.79,0.0\n10,Cursor,Performance marketing,case_30,Northeast,Facebook,facebook_feed,eligible developers using the starter repo,ad_137,55.0,3559,92,14.0,3.9285714,6.6666667,16,1.0,2.0,clears,2.58,81.0,960.3,68.59,1414.26\n10,Cursor,Performance marketing,case_30,Northeast,Facebook,facebook_feed,eligible developers using the starter repo,ad_138,53.0,7841,74,8.0,6.625,11.111111,16,1.0,3.0,clears,0.94,0.0,925.38,115.67,0.0\n10,Cursor,Performance marketing,case_30,Northeast,Facebook,facebook_feed,eligible developers using the starter repo,ad_136,79.0,9133,142,11.0,7.1818182,,16,,4.0,pending,1.55,0.0,1379.34,125.39,0.0\n10,Cursor,Performance marketing,case_30,West Coast,Facebook,facebook_feed,eligible developers using the starter repo,ad_136,53.0,5058,101,17.0,3.1176471,19.047619,16,0.0,1.0,fails,2.0,0.0,925.38,54.43,0.0\n10,Cursor,Performance marketing,case_30,West Coast,Facebook,facebook_feed,eligible developers using the starter repo,ad_135,58.0,7516,75,16.0,3.625,5.8823529,16,1.0,2.0,clears,1.0,71.0,1012.68,63.29,1239.66\n10,Cursor,Performance marketing,case_30,West Coast,Facebook,facebook_feed,eligible developers using the starter repo,ad_137,56.0,4862,84,10.0,5.6,9.0909091,16,1.0,3.0,clears,1.73,0.0,977.76,97.78,0.0\n10,Cursor,Performance marketing,case_30,West Coast,Facebook,facebook_feed,eligible developers using the starter repo,ad_138,77.0,6002,127,11.0,7.0,,16,,4.0,pending,2.12,0.0,1344.42,122.22,0.0\n"}):fetch("../dashboard/portfolio_results.csv")).then(function(r){
-    if(!r.ok)throw new Error(r.status);return r.text();
-  }).then(function(t){
-    var rows=parseCSV(t),h=rows.shift();
-    data=rows.map(function(r){var o={};h.forEach(function(k,i){o[k]=r[i]===undefined?"":r[i]});return o});
-    if(!data.length)throw new Error("empty");
-    var uniq=function(k){return data.map(function(r){return r[k]}).filter(function(v,i,a){return v&&a.indexOf(v)===i})};
-    fill(fb,uniq("brand"));fill(fd,uniq("decision"));
-    head();render();
-    fb.addEventListener("change",render);fd.addEventListener("change",render);
-    $("f-reset").addEventListener("click",function(){fb.value="";fd.value="";sortKey=null;render()});
-    cards.addEventListener("click",function(e){
-      var a=e.target.closest("a[data-brand]");
-      if(a){fb.value=a.getAttribute("data-brand");fd.value="";render()}
-    });
-  }).catch(fail);
-})();
+}),{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('main section[id]').forEach(s=>io.observe(s));
 </script>
-<script src="ads.js?v=inline1"></script>
 </body>
 </html>

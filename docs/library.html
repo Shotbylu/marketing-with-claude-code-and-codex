@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ads library | Claude Code for Marketing</title>
+<link rel="icon" href="data:,">
+<link rel="canonical" href="https://shotbylu.github.io/claude-code-for-marketing/docs/library.html">
+<meta name="description" content="Browse 34 ads from ten brands with their copy, cost, quality check and the reason each was picked or passed over. By Lungelo Sibisi, paid advertising specialist.">
+<meta name="author" content="Lungelo Sibisi">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ads library | Claude Code for Marketing">
+<meta property="og:description" content="Browse 34 ads from ten brands with their copy, cost, quality check and the reason each was picked or passed over. By Lungelo Sibisi, paid advertising specialist.">
+<meta property="og:url" content="https://shotbylu.github.io/claude-code-for-marketing/docs/library.html">
+<meta property="og:image" content="https://shotbylu.github.io/claude-code-for-marketing/docs/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="base.css?v=library1">
+<link rel="stylesheet" href="design.css?v=library1">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div id="progress" aria-hidden="true"></div>
+
+<header class="top" id="top">
+<div class="wrap">
+<div class="out"><a href="library.html">Ads library</a><a href="./#studies">Studies</a><a href="https://github.com/Shotbylu/claude-code-for-marketing">GitHub</a></div>
+<a class="mark" href="./">Ad studies<span>.</span></a>
+<details id="menu"><summary aria-label="Chapters menu"><i></i><i></i><i></i></summary>
+<nav aria-label="Chapters"><a href="./#problem">1. The problem</a><a href="./#brief">2. One decision</a><a href="./#run">3. How I work with AI</a><a href="./#audit">4. What the checks caught</a><a href="./#studies">5. Ten studies</a><a href="library.html" aria-current="page">6. Ads library</a><a href="./#kit">7. Use the kit</a><a href="#contact">Contact</a></nav></details>
+</div></header>
+<main id="main">
+<section class="masthead short">
+<h1>Ads library</h1>
+<p>34 ads from ten brands, each with its results and the reason it was picked or passed over. This is HackerRank practice data, not live campaign results.</p>
+</section>
+<section id="ads" class="audit" aria-label="Browse the ads">
+  <div class="wrap">
+    <div class="controls" role="search" aria-label="Filter the ads">
+      <label class="grow">Search <input type="search" id="q" placeholder="Copy, brand, city or audience" autocomplete="off"></label>
+      <label>Brand <select id="brand"><option value="">All brands</option></select></label>
+      <label>Format <select id="format"><option value="">All formats</option><option value="Video">Video</option><option value="Image">Image</option><option value="Copy">Copy only</option></select></label>
+      <label>Result <select id="result"><option value="">All results</option><option value="picked">Picked for budget</option><option value="trap">Cheapest but failed</option><option value="failed">Failed a quality limit</option><option value="pending">Awaiting review</option></select></label>
+      <label>Sort <select id="sort"><option value="">Study order</option><option value="ctr">Highest CTR</option><option value="spend">Highest spend</option></select></label>
+      <button type="button" class="reset" id="reset">Reset filters</button>
+    </div>
+    <p class="summary" id="count" role="status"></p>
+    <div class="grid g3" id="grid"></div>
+    <noscript><p>The library needs JavaScript. You can also <a href="https://github.com/Shotbylu/claude-code-for-marketing/blob/main/ADS.md">read all 34 ads on GitHub</a>.</p></noscript>
+    <p class="hint">Picked means the ad received budget in the study’s worked plan. An ad can pass in one audience and fail in another, so open “Results by audience” to see each one. A case number marks a separate budget request for the same city. CTR is clicks divided by impressions.</p>
+  </div>
+</section>
+<section id="explore" aria-labelledby="explore-h">
+  <div class="wrap">
+    <p class="kicker">Explore the data</p>
+    <h2 id="explore-h">All 113 deliveries in one table</h2>
+    <p class="intro">Filter to Starbucks and “Failed the limit”: the Boston video cost $6 per first order (about R100), but its 12% uninstall rate broke the 10% limit.</p>
+<div id="explorer">
+      <div class="controls">
+        <label>Brand <select id="f-brand"><option value="">All brands</option></select></label>
+        <label>Decision <select id="f-dec"><option value="">All decisions</option></select></label>
+        <button type="button" class="reset" id="f-reset">Reset filters</button>
+      </div>
+      <p class="summary" id="summary" aria-live="polite"></p>
+      <div class="tablewrap" tabindex="0" role="region" aria-label="Deliveries table, scrolls sideways on small screens">
+        <table id="tbl">
+          <caption class="muted" style="text-align:left;padding:10px 12px;font-size:13px">One row per ad delivery. Money in USD.</caption>
+          <thead><tr id="thead"></tr></thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+      <p class="hint">Passed means the ad stayed inside its quality limit. Failed means the reviewed rate broke the limit. Awaiting review means a report was still open. Audience not approved means the audience was outside the request. No budget room means the audience had no spend capacity left. Zero results means the latest report shows none.</p>
+    </div>
+    <figure class="figure" id="overview">
+      <a href="../dashboard/overview.png"><img loading="lazy" src="../dashboard/overview.png" alt="Portfolio overview chart: spend and clicks across the 113 exercise deliveries in the ten studies."></a>
+      <figcaption>Source: dashboard/portfolio_results.csv. <a href="../dashboard/portfolio_results.csv">Download the CSV</a> or <a href="https://datastudio.google.com/reporting/4ffd2d75-999a-4e48-9619-33cc135b4428/page/tEnnC">open the Looker Studio report</a> (Google sign-in needed).</figcaption>
+    </figure>
+  </div>
+</section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <p class="kicker">Work with me</p>
+    <h2>Know which ad earns the next round of budget</h2>
+    <p class="lede">I’m Lungelo Sibisi, a paid advertising specialist in South Africa. I plan, test and check ad campaigns, with AI doing the counting and a person making the call.</p>
+    <p><a class="btn" href="https://www.linkedin.com/in/lungelo-sibisi-6745aa21b/">Message me on LinkedIn</a></p>
+    <ul class="links-row">
+      <li><a href="https://github.com/Shotbylu/claude-code-for-marketing">GitHub repo</a></li>
+      <li><a href="https://github.com/Shotbylu/claude-code-for-marketing/blob/main/playbook/README.md">Playbook</a></li>
+      <li><a href="https://github.com/Shotbylu/claude-code-for-marketing/blob/main/portfolio/README.md">Method</a></li>
+      <li><a href="https://github.com/Shotbylu/claude-code-for-marketing/blob/main/README.md">README</a></li>
+    </ul>
+    <p class="muted">The studies use HackerRank exercise data about real brands. They are practice work, not client work, and do not show real company results. No live ads were placed. Dollar figures are USD. Rand figures are approximate, at a fixed R17.46 per dollar. This is an independent project with no link to the brands shown, Anthropic or OpenAI. Trademarks and ad creative belong to their owners.</p>
+  </div>
+</footer>
+
+<script src="ads-data.js?v=library1"></script>
+<script src="ads.js?v=library1"></script>
+<script src="library.js?v=library1"></script>
+<script>
+// scroll progress
+const bar=document.getElementById('progress');
+function onScroll(){const h=document.documentElement,max=h.scrollHeight-h.clientHeight;bar.style.width=(max>0?100*h.scrollTop/max:0)+'%'}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+</script>
+</body>
+</html>
