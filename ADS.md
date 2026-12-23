@@ -1,12 +1,12 @@
 # Ads library
 
-[Interactive library](https://shotbylu.github.io/claude-code-for-marketing/docs/library.html) · [Study index](README.md)
+[Interactive library](https://shotbylu.github.io/marketing-with-claude-code-and-codex/docs/library.html) · [Study index](README.md)
 
 These 34 ads appear in the 113 exercise deliveries: 9 with video, 22 with an image and 3 with copy only. Copy, calls to action and visuals come from [ads.sqlite](data/ads.sqlite). Different variants can share a visual. The figures describe the exercise sample, not real brand results.
 
 ## Ramp
 
-[See these ads in the library](https://shotbylu.github.io/claude-code-for-marketing/docs/library.html?brand=Ramp) · [Read the study](01-ramp-b2b-demo-conversion-optimisation/CASE_STUDY.md)
+[See these ads in the library](https://shotbylu.github.io/marketing-with-claude-code-and-codex/docs/library.html?brand=Ramp) · [Read the study](01-ramp-b2b-demo-conversion-optimisation/CASE_STUDY.md)
 
 ### ad_161 · Image
 
@@ -70,7 +70,7 @@ These 34 ads appear in the 113 exercise deliveries: 9 with video, 22 with an ima
 
 ## Target
 
-[See these ads in the library](https://shotbylu.github.io/claude-code-for-marketing/docs/library.html?brand=Target) · [Read the study](02-target-apple-product-profitability-analysis/CASE_STUDY.md)
+[See these ads in the library](https://shotbylu.github.io/marketing-with-claude-code-and-codex/docs/library.html?brand=Target) · [Read the study](02-target-apple-product-profitability-analysis/CASE_STUDY.md)
 
 ### ad_11 · Image
 
@@ -163,7 +163,7 @@ These 34 ads appear in the 113 exercise deliveries: 9 with video, 22 with an ima
 
 ## Samsung
 
-[See these ads in the library](https://shotbylu.github.io/claude-code-for-marketing/docs/library.html?brand=Samsung) · [Read the study](03-samsung-galaxy-fold8-customer-acquisition/CASE_STUDY.md)
+[See these ads in the library](https://shotbylu.github.io/marketing-with-claude-code-and-codex/docs/library.html?brand=Samsung) · [Read the study](03-samsung-galaxy-fold8-customer-acquisition/CASE_STUDY.md)
 
 ### ad_45 · Video
 
@@ -235,7 +235,7 @@ These 34 ads appear in the 113 exercise deliveries: 9 with video, 22 with an ima
 
 ## Starbucks
 
-[See these ads in the library](https://shotbylu.github.io/claude-code-for-marketing/docs/library.html?brand=Starbucks) · [Read the study](04-starbucks-video-creative-performance-analysis/CASE_STUDY.md)
+[See these ads in the library](https://shotbylu.github.io/marketing-with-claude-code-and-codex/docs/library.html?brand=Starbucks) · [Read the study](04-starbucks-video-creative-performance-analysis/CASE_STUDY.md)
 
 ### ad_13 · Video
 
@@ -267,7 +267,7 @@ These 34 ads appear in the 113 exercise deliveries: 9 with video, 22 with an ima
 
 ## IKEA
 
-[See these ads in the library](https://shotbylu.github.io/claude-code-for-marketing/docs/library.html?brand=IKEA) · [Read the study](05-ikea-multi-market-campaign-planning/CASE_STUDY.md)
+[See these ads in the library](https://shotbylu.github.io/marketing-with-claude-code-and-codex/docs/library.html?brand=IKEA) · [Read the study](05-ikea-multi-market-campaign-planning/CASE_STUDY.md)
 
 ### ad_03 · Image
 
@@ -356,7 +356,7 @@ These 34 ads appear in the 113 exercise deliveries: 9 with video, 22 with an ima
 
 ## NVIDIA
 
-[See these ads in the library](https://shotbylu.github.io/claude-code-for-marketing/docs/library.html?brand=NVIDIA) · [Read the study](06-nvidia-b2b-lead-generation-audit/CASE_STUDY.md)
+[See these ads in the library](https://shotbylu.github.io/marketing-with-claude-code-and-codex/docs/library.html?brand=NVIDIA) · [Read the study](06-nvidia-b2b-lead-generation-audit/CASE_STUDY.md)
 
 ### ad_46 · Image
 
@@ -392,7 +392,7 @@ These 34 ads appear in the 113 exercise deliveries: 9 with video, 22 with an ima
 
 ## Renault
 
-[See these ads in the library](https://shotbylu.github.io/claude-code-for-marketing/docs/library.html?brand=Renault) · [Read the study](07-renault-automotive-lead-to-test-drive-analysis/CASE_STUDY.md)
+[See these ads in the library](https://shotbylu.github.io/marketing-with-claude-code-and-codex/docs/library.html?brand=Renault) · [Read the study](07-renault-automotive-lead-to-test-drive-analysis/CASE_STUDY.md)
 
 ### ad_76 · Image
 
@@ -464,7 +464,7 @@ These 34 ads appear in the 113 exercise deliveries: 9 with video, 22 with an ima
 
 ## LinkedIn
 
-[See these ads in the library](https://shotbylu.github.io/claude-code-for-marketing/docs/library.html?brand=LinkedIn) · [Read the study](08-linkedin-user-onboarding-campaign-analysis/CASE_STUDY.md)
+[See these ads in the library](https://shotbylu.github.io/marketing-with-claude-code-and-codex/docs/library.html?brand=LinkedIn) · [Read the study](08-linkedin-user-onboarding-campaign-analysis/CASE_STUDY.md)
 
 ### ad_131 · Image
 
@@ -496,7 +496,7 @@ These 34 ads appear in the 113 exercise deliveries: 9 with video, 22 with an ima
 
 ## Fanout
 
-[See these ads in the library](https://shotbylu.github.io/claude-code-for-marketing/docs/library.html?brand=Fanout) · [Read the study](09-fanout-marketing-attribution-and-reporting-audit/CASE_STUDY.md)
+[See these ads in the library](https://shotbylu.github.io/marketing-with-claude-code-and-codex/docs/library.html?brand=Fanout) · [Read the study](09-fanout-marketing-attribution-and-reporting-audit/CASE_STUDY.md)
 
 ### ad_61 · Copy only
 
@@ -528,7 +528,7 @@ These 34 ads appear in the 113 exercise deliveries: 9 with video, 22 with an ima
 
 ## Cursor
 
-[See these ads in the library](https://shotbylu.github.io/claude-code-for-marketing/docs/library.html?brand=Cursor) · [Read the study](10-cursor-developer-acquisition-strategy/CASE_STUDY.md)
+[See these ads in the library](https://shotbylu.github.io/marketing-with-claude-code-and-codex/docs/library.html?brand=Cursor) · [Read the study](10-cursor-developer-acquisition-strategy/CASE_STUDY.md)
 
 ### ad_137 · Video
 

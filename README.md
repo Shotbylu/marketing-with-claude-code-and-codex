@@ -2,7 +2,7 @@
 
 **How Lungelo Sibisi, a paid advertising specialist, uses AI to decide which ad deserves the next round of budget. Ten brand studies, 34 ads and 113 ad deliveries from the HackerRank marketing dataset.**
 
-[Site](https://shotbylu.github.io/claude-code-for-marketing/docs/) · [Ads library](https://shotbylu.github.io/claude-code-for-marketing/docs/library.html) · [Playbook](playbook/README.md) · [The kit](#use-the-kit) · [Dataset overview](dashboard/README.md)
+[Site](https://shotbylu.github.io/marketing-with-claude-code-and-codex/docs/) · [Ads library](https://shotbylu.github.io/marketing-with-claude-code-and-codex/docs/library.html) · [Playbook](playbook/README.md) · [The kit](#use-the-kit) · [Dataset overview](dashboard/README.md)
 
 ## The problem
 
@@ -10,11 +10,11 @@ In 8 of the 20 approved audiences with budget room, the cheapest ad failed its q
 
 ## Ads library
 
-[Open the ads library](https://shotbylu.github.io/claude-code-for-marketing/docs/library.html) or [browse all 34 ads on GitHub](ADS.md). Nine ads use a video, 22 use an image and three are copy only. Search by brand, format or result to see each ad’s copy, cost and quality check, and why it was picked or passed over.
+[Open the ads library](https://shotbylu.github.io/marketing-with-claude-code-and-codex/docs/library.html) or [browse all 34 ads on GitHub](ADS.md). Nine ads use a video, 22 use an image and three are copy only. Search by brand, format or result to see each ad’s copy, cost and quality check, and why it was picked or passed over.
 
 ## Watch the audit
 
-Three silent, 15-second films show how the exercise data changed a marketing decision. [Play all three on the site](https://shotbylu.github.io/claude-code-for-marketing/docs/#films).
+Three silent, 15-second films show how the exercise data changed a marketing decision. [Play all three on the site](https://shotbylu.github.io/marketing-with-claude-code-and-codex/docs/#films).
 
 | [Starbucks](docs/motion/starbucks.mp4) | [Renault](docs/motion/renault.mp4) | [Fanout](docs/motion/fanout.mp4) |
 | --- | --- | --- |
@@ -88,7 +88,7 @@ The repo is also a starter project for Claude Code. Everything below is in [`.cl
 
 **Try it in three steps**
 
-1. Clone the repo: `git clone https://github.com/Shotbylu/claude-code-for-marketing`
+1. Clone the repo: `git clone https://github.com/Shotbylu/marketing-with-claude-code-and-codex`
 2. Open the folder in Claude Code.
 3. Run `/audit-study 04-starbucks-video-creative-performance-analysis`
 

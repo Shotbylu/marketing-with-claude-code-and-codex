@@ -6,7 +6,7 @@ import sqlite3
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-SITE = "https://shotbylu.github.io/claude-code-for-marketing/docs/library.html"
+SITE = "https://shotbylu.github.io/marketing-with-claude-code-and-codex/docs/library.html"
 # What each brief counts as a result, and what its quality limit measures.
 WORDS = {
     "Ramp": ("qualified attended demo", "no-shows"), "Target": ("fulfilled unit", "late deliveries"),

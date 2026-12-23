@@ -21,7 +21,7 @@ function card(a){
     '<details><summary>Results by audience ('+a.rows.length+')</summary><div class="tablewrap" tabindex="0" role="region" aria-label="Results for '+a.id+'"><table><thead><tr><th>Market</th><th>Cost per '+esc(a.outcome)+'</th><th>'+esc(a.check)+'</th><th>Decision</th></tr></thead><tbody>'+
     a.rows.map(r=>'<tr><td>'+esc(r.region)+'<small>'+esc(r.platform)+' &middot; '+esc(r.audience)+'</small></td><td>'+(r.cost_per_outcome_usd==null?'n/a':usd(r.cost_per_outcome_usd))+'</td><td>'+pct(r.quality_pct)+'<small>limit '+r.quality_limit_pct+'%</small></td><td>'+DECISIONS[r.decision]+'</td></tr>').join('')+
     '</tbody></table></div></details>'+
-    '<p class="links"><a href="https://github.com/Shotbylu/claude-code-for-marketing/blob/main/'+a.study+'/CASE_STUDY.md">Read the case study</a></p></div>';
+    '<p class="links"><a href="https://github.com/Shotbylu/marketing-with-claude-code-and-codex/blob/main/'+a.study+'/CASE_STUDY.md">Read the case study</a></p></div>';
   el.firstChild.append(adMedia(a)||Object.assign(document.createElement('p'),{textContent:a.copy}));
   return el;
 }
