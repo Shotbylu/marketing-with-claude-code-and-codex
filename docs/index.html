@@ -168,7 +168,7 @@ footer p{max-width:78ch}
 <div class="out"><a href="https://github.com/Shotbylu/claude-code-for-marketing">GitHub</a><a href="#studies">Studies</a></div>
 <a class="mark" href="#top">Ad studies<span>.</span></a>
 <details id="menu"><summary aria-label="Section menu"><i></i><i></i><i></i></summary>
-<nav aria-label="Sections"><a href="#films">Films</a><a href="#brief">Starbucks brief</a><a href="#run">The run</a><a href="#audit">Audit findings</a><a href="#studies">Ten studies</a><a href="#explore">Explore data</a><a href="#kit">The kit</a></nav></details>
+<nav aria-label="Sections"><a href="#ads">Company ads</a><a href="#films">Films</a><a href="#brief">Starbucks brief</a><a href="#run">The run</a><a href="#audit">Audit findings</a><a href="#studies">Ten studies</a><a href="#explore">Explore data</a><a href="#kit">The kit</a></nav></details>
 </div></header>
 <main id="main">
 <section class="masthead">
@@ -177,11 +177,25 @@ footer p{max-width:78ch}
 <span class="cursor first" aria-hidden="true">Codex</span><span class="cursor second" aria-hidden="true">Claude</span>
 </div>
 <p>Which ad deserves the next round of spend? Explore ten brands in the HackerRank marketing dataset and see how the answer changes when you check the numbers.</p>
-<a href="#films" class="watch">Watch the films <b></b></a>
+<a href="#ads" class="watch">Explore the ads <b></b></a> &nbsp; <a href="#films" style="color:inherit">Watch the films</a>
 </section>
 <div class="metrics wrap">
 <a href="#studies"><strong>10</strong>Brand studies</a><a href="#explore"><strong>113</strong>Ad deliveries</a><a href="#overview"><strong>14</strong>Campaign briefs</a><a href="#audit"><strong>06</strong>Featured findings</a>
 </div>
+<section id="ads" aria-labelledby="ads-title"><div class="wrap">
+<p class="kicker">Creative library &nbsp; / &nbsp; HackerRank exercise data</p>
+<h2 id="ads-title">See the ads behind the numbers</h2>
+<p>Compare 34 ads across ten brands. The dataset includes video for selected ads and copy for every ad.</p>
+<div id="companies" aria-label="Choose a brand" role="group"></div>
+<div class="stage">
+<div id="creative"></div>
+<div class="compare">
+<div class="ad-head"><h3 id="company"></h3><label>Ad variant <select id="variant"></select></label></div>
+<div id="ad-info" aria-live="polite"></div>
+<a id="read-study">Read the study ↗</a>
+</div></div>
+<noscript><a href="https://github.com/Shotbylu/claude-code-for-marketing/blob/main/ADS.md">Browse all ads on GitHub</a></noscript>
+</div></section>
 <section id="films"><div class="wrap"><p class="kicker">The audit in motion &nbsp; / &nbsp; Exercise data</p>
 <h2>Three campaign decisions</h2>
 <div class="movies">
@@ -221,7 +235,7 @@ document.addEventListener('play',e=>{if(e.target.matches('video'))document.query
         <p class="lede">In the Seattle exercise, 490 of 1,180 playbacks ended before the three-second mark. The next second, the phone screen showing order-ahead, drew the clicks. The same delivery logged 193 clicks in all, so this is a finding about in-video button clicks.</p>
         <p class="lede">The next step is an A/B test, not a conclusion: swap that shot into the opening and keep the cut only if cost per first order falls and seven-day uninstalls stay at or below 10%.</p>
         <div class="cta-row">
-          <a class="btn primary" href="https://github.com/Shotbylu/claude-code-for-marketing/blob/main/04-starbucks-video-creative-performance-analysis/CASE_STUDY.md">Read the edit brief</a>
+          <a class="btn" href="#ads-Starbucks">Watch the ad</a><a class="btn primary" href="https://github.com/Shotbylu/claude-code-for-marketing/blob/main/04-starbucks-video-creative-performance-analysis/CASE_STUDY.md">Read the edit brief</a>
           <a class="btn" href="https://github.com/Shotbylu/claude-code-for-marketing/blob/main/playbook/README.md">Open the playbook</a>
           <a class="btn" href="https://github.com/Shotbylu/claude-code-for-marketing">Repo on GitHub</a>
         </div>
@@ -446,7 +460,7 @@ document.addEventListener('play',e=>{if(e.target.matches('video'))document.query
   cards.innerHTML=STUDIES.map(function(s){
     return '<article class="card"><img loading="lazy" src="../'+s.dir+'/outputs/'+s.img+'" alt="'+esc(s.alt)+'" width="1824" height="960">'+
       '<div class="body"><span class="tag">'+s.n+' &middot; '+esc(s.skill)+'</span><h3>'+esc(s.brand)+'</h3><p>'+esc(s.find)+'</p>'+
-      '<p class="links"><a href="'+GH+'blob/main/'+s.dir+'/CASE_STUDY.md">Case study</a>'+
+      '<p class="links"><a href="#ads-'+esc(s.brand)+'">View ads</a><a href="'+GH+'blob/main/'+s.dir+'/CASE_STUDY.md">Case study</a>'+
       '<a href="'+GH+'tree/main/'+s.dir+'">Folder</a>'+
       '<a href="#explore" data-brand="'+esc(s.brand)+'">See rows</a></p></div></article>';
   }).join("");
@@ -569,5 +583,6 @@ document.addEventListener('play',e=>{if(e.target.matches('video'))document.query
   }).catch(fail);
 })();
 </script>
+<script src="ads.js"></script>
 </body>
 </html>

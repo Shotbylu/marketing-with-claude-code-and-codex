@@ -5,6 +5,10 @@
 
 [Site](https://shotbylu.github.io/claude-code-for-marketing/docs/) · [Playbook](playbook/README.md) · [The kit](#use-the-kit) · [Dataset overview](dashboard/README.md)
 
+## Company ads
+
+[Compare the ads](https://shotbylu.github.io/claude-code-for-marketing/docs/#ads) or [browse all 34 variants on GitHub](ADS.md). Five videos cover selected Starbucks, Samsung and Cursor variants. The library pairs each ad’s copy and call to action with its delivery results.
+
 ## Watch the audit
 
 Three silent, 15-second films show how the exercise data changed a marketing decision. [Play all three on the site](https://shotbylu.github.io/claude-code-for-marketing/docs/#films).
