@@ -1,6 +1,6 @@
 # Renault | Where do fleet buyers drop out before a test drive?
 
-[Claude Code for Marketing](../README.md) · **Funnel optimisation** · HackerRank exercise · data as of 13 April 2026
+[Marketing with Claude Code and Codex](../README.md) · **Funnel optimisation** · HackerRank exercise · data as of 13 April 2026
 
 > **Of 46,376 impressions, 962 led to clicks and 89 to qualifying drives. Test a more specific headline.**
 

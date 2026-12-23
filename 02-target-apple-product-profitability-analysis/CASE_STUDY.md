@@ -1,6 +1,6 @@
 # Target | Which Apple ad left more money after media costs?
 
-[Claude Code for Marketing](../README.md) · **Commercial analytics** · HackerRank exercise · data as of 11 and 16 December 2026
+[Marketing with Claude Code and Codex](../README.md) · **Commercial analytics** · HackerRank exercise · data as of 11 and 16 December 2026
 
 > **AirPods earned $480 (about R8,380) more after ad costs in one comparison, despite selling 48 fewer units.**
 

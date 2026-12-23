@@ -1,6 +1,6 @@
 # Renault | Where do fleet buyers drop out before a test drive?
 
-[Claude Code for Marketing](../README.md) · Ad and dealer copy
+[Marketing with Claude Code and Codex](../README.md) · Ad and dealer copy
 
 | **Brand** | Renault |
 |---|---|

@@ -1,6 +1,6 @@
 # Starbucks | Which second of the ad would you move to the front?
 
-[Claude Code for Marketing](../README.md) · **Creative strategy** · HackerRank exercise · data as of 5 June 2026
+[Marketing with Claude Code and Codex](../README.md) · **Creative strategy** · HackerRank exercise · data as of 5 June 2026
 
 > **Test the order-ahead screen first. It drew 36 of the 73 in-video call-to-action clicks in a single second.**
 

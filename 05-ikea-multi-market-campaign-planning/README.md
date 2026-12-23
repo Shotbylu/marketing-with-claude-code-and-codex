@@ -1,6 +1,6 @@
 # IKEA | Which Chicago audience is actually approved?
 
-[Claude Code for Marketing](../README.md) · Budget split
+[Marketing with Claude Code and Codex](../README.md) · Budget split
 
 | **Brand** | IKEA |
 |---|---|

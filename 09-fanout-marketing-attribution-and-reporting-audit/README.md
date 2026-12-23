@@ -1,6 +1,6 @@
 # Fanout | Did the winning ad survive a reporting audit?
 
-[Claude Code for Marketing](../README.md) · Corrected performance report
+[Marketing with Claude Code and Codex](../README.md) · Corrected performance report
 
 | **Brand** | Fanout |
 |---|---|

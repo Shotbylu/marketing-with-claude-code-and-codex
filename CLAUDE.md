@@ -1,4 +1,4 @@
-# Claude Code for Marketing: analyst rules
+# Marketing with Claude Code and Codex: analyst rules
 
 Use these rules to check the ten HackerRank marketing studies against the exercise dataset.
 

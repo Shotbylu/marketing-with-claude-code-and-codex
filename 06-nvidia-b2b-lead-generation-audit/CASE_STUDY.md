@@ -1,6 +1,6 @@
 # NVIDIA | When does zero mean the campaign failed?
 
-[Claude Code for Marketing](../README.md) · **Conversion tracking** · HackerRank exercise · data as of 19 August 2026
+[Marketing with Claude Code and Codex](../README.md) · **Conversion tracking** · HackerRank exercise · data as of 19 August 2026
 
 > **One zero followed a completed review. The other still had four days left to run.**
 

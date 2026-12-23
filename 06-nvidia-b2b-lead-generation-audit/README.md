@@ -1,6 +1,6 @@
 # NVIDIA | When does zero mean the campaign failed?
 
-[Claude Code for Marketing](../README.md) · Tracking audit
+[Marketing with Claude Code and Codex](../README.md) · Tracking audit
 
 | **Brand** | NVIDIA |
 |---|---|

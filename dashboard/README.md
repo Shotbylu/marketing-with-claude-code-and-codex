@@ -1,6 +1,6 @@
-# Claude Code for Marketing | Paid media dashboard
+# Marketing with Claude Code and Codex | Paid media dashboard
 
-[Claude Code for Marketing](../README.md) · Reporting and campaign planning · HackerRank exercises
+[Marketing with Claude Code and Codex](../README.md) · Reporting and campaign planning · HackerRank exercises
 
 The question was where the money went and which placements could qualify for another booking. Codex combined ten project exports into one table and built the Looker Studio report. Claude Code later checked that the joins preserve spend and clicks. Start with the figures below or open the report to filter by brand and decision.
 

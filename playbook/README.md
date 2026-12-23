@@ -1,6 +1,6 @@
-# Claude Code for Marketing: the playbook
+# Marketing with Claude Code and Codex: the playbook
 
-[Claude Code for Marketing](../README.md) · [Analysis rules](../portfolio/README.md) · [Dashboard](../dashboard/README.md) · [The kit](../.claude/)
+[Marketing with Claude Code and Codex](../README.md) · [Analysis rules](../portfolio/README.md) · [Dashboard](../dashboard/README.md) · [The kit](../.claude/)
 
 Use these prompts to check the ten HackerRank marketing studies. Codex built the original analyses and Claude Code audited the results.
 

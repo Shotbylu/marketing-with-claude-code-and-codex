@@ -130,3 +130,11 @@ section.masthead.short{padding:clamp(40px,7vh,80px) 0 clamp(50px,8vh,90px)}
 #explorer+.figure{margin-top:48px}
 @media(max-width:950px){.thumbs{grid-template-columns:1fr 1fr}}
 @media(max-width:740px){.controls label{flex:1 1 140px}.controls select{min-width:0;width:100%}.controls .grow{flex-basis:100%}.chapters{margin-top:26px}}
+
+/* two-line title on wide screens, three on phones */
+.masthead:not(.short) h1{font-size:min(6.7vw,15vh,128px)}
+@media(min-width:741px){.narrow{display:none}}
+@media(max-width:740px){.masthead:not(.short) h1{font-size:12.6vw}}
+.mark{word-spacing:.08em;white-space:nowrap}
+@media(max-width:740px){header.top .wrap{flex-wrap:nowrap;gap:12px}.mark{font-size:22px}.out{gap:12px;font-size:14px;white-space:nowrap}}
+@media(max-width:370px){.out a:nth-child(2){display:none}}

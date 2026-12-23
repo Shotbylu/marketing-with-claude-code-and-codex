@@ -1,6 +1,6 @@
 # Ramp | Which opening line got more qualified companies to a demo?
 
-[Claude Code for Marketing](../README.md) · Rollout brief
+[Marketing with Claude Code and Codex](../README.md) · Rollout brief
 
 | **Brand** | Ramp |
 |---|---|

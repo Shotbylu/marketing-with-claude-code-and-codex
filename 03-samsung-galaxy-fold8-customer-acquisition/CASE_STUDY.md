@@ -1,6 +1,6 @@
 # Samsung | Did one Fold8 ad work in both states?
 
-[Claude Code for Marketing](../README.md) · **Paid media optimisation** · HackerRank exercise · data as of 21 March 2026
+[Marketing with Claude Code and Codex](../README.md) · **Paid media optimisation** · HackerRank exercise · data as of 21 March 2026
 
 > **One group-chat ad cleared the 8% return limit in both states. Each cheaper alternative reached 19.05%.**
 

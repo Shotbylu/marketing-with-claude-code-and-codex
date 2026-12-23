@@ -1,4 +1,4 @@
-# Claude Code for Marketing
+# Marketing with Claude Code and Codex
 
 **How Lungelo Sibisi, a paid advertising specialist, uses AI to decide which ad deserves the next round of budget. Ten brand studies, 34 ads and 113 ad deliveries from the HackerRank marketing dataset.**
 

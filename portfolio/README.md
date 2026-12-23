@@ -1,6 +1,6 @@
 # How the marketing data was checked
 
-[Claude Code for Marketing](../README.md) · [Reporting SQL](base.sql) · [Runner](core.py) · [Checks](../verify.py)
+[Marketing with Claude Code and Codex](../README.md) · [Reporting SQL](base.sql) · [Runner](core.py) · [Checks](../verify.py)
 
 I asked for every recommendation to be traceable to the underlying reports. OpenAI's Codex wrote the original queries and Python scripts in this repository. Claude Code then audited every number and claim against them and rebuilt the charts and checks. This page documents the rules behind the charts, recommendations and dashboard.
 

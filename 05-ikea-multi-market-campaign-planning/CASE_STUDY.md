@@ -1,6 +1,6 @@
 # IKEA | Which Chicago audience is actually approved?
 
-[Claude Code for Marketing](../README.md) · **Budget allocation** · HackerRank exercise · data as of 17 January 2026
+[Marketing with Claude Code and Codex](../README.md) · **Budget allocation** · HackerRank exercise · data as of 17 January 2026
 
 > **Plan $77 (about R1,340) per approved market and hold $17 (about R300).**
 

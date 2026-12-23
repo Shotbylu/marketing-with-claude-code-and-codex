@@ -1,6 +1,6 @@
 # Starbucks | Which second of the ad would you move to the front?
 
-[Claude Code for Marketing](../README.md) · Video edit brief
+[Marketing with Claude Code and Codex](../README.md) · Video edit brief
 
 | **Brand** | Starbucks |
 |---|---|

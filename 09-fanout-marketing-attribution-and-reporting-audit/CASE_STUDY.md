@@ -1,6 +1,6 @@
 # Fanout | Did the winning ad survive a reporting audit?
 
-[Claude Code for Marketing](../README.md) · **Data reconciliation** · HackerRank exercise · data as of 9 April 2026
+[Marketing with Claude Code and Codex](../README.md) · **Data reconciliation** · HackerRank exercise · data as of 9 April 2026
 
 > **The first snapshot showed 160 first cross-posts. The signed review cut it to 120, and a different ad came out ahead on cost.**
 

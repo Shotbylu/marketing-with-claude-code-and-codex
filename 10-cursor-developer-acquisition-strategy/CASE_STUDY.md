@@ -1,6 +1,6 @@
 # Cursor | Which developer ads can scale without sacrificing quality?
 
-[Claude Code for Marketing](../README.md) · **Performance marketing** · HackerRank exercise · data as of 21 October 2026
+[Marketing with Claude Code and Codex](../README.md) · **Performance marketing** · HackerRank exercise · data as of 21 October 2026
 
 > **Both cheapest ads failed the quality check. The alternatives can take $152 (about R2,650).**
 

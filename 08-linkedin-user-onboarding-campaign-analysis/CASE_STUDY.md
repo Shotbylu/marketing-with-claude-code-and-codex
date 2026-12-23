@@ -1,6 +1,6 @@
 # LinkedIn | Which market got more teams to publish a first campaign?
 
-[Claude Code for Marketing](../README.md) · **Growth marketing** · HackerRank exercise · data as of 25 August 2026
+[Marketing with Claude Code and Codex](../README.md) · **Growth marketing** · HackerRank exercise · data as of 25 August 2026
 
 > **A first publication cost $5.82 (about R100) in Texas and $8.15 (about R140) in New York.**
 

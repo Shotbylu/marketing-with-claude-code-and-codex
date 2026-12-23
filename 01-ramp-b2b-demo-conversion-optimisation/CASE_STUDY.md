@@ -1,6 +1,6 @@
 # Ramp | Which opening line got more qualified companies to a demo?
 
-[Claude Code for Marketing](../README.md) · **A/B testing** · HackerRank exercise · data as of 16 January 2026
+[Marketing with Claude Code and Codex](../README.md) · **A/B testing** · HackerRank exercise · data as of 16 January 2026
 
 > **The new opener cut cost per qualified attended demo by 56%, even though bookings fell.**
 

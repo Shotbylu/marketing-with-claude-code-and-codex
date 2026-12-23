@@ -1,6 +1,6 @@
 # LinkedIn | Which market got more teams to publish a first campaign?
 
-[Claude Code for Marketing](../README.md) · Onboarding copy test
+[Marketing with Claude Code and Codex](../README.md) · Onboarding copy test
 
 | **Brand** | LinkedIn |
 |---|---|
