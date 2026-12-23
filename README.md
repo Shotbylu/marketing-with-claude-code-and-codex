@@ -6,6 +6,14 @@ By [Lungelo Sibisi](https://www.linkedin.com/in/lungelo-sibisi-6745aa21b/) · Pa
 
 [Site](https://shotbylu.github.io/claude-code-for-marketing/) · [Playbook](playbook/README.md) · [The kit](#use-the-kit) · [CV](resources/Lungelo-Sibisi-CV.pdf) · [Design portfolio](resources/Lungelo-Sibisi-Portfolio.pdf) · [70-second walkthrough](walkthrough/transcript.md)
 
+## Watch the audit
+
+Three silent, 15-second films show how the exercise data changed a marketing decision. [Play all three on the site](https://shotbylu.github.io/claude-code-for-marketing/docs/#films).
+
+| [Starbucks](docs/motion/starbucks.mp4) | [Renault](docs/motion/renault.mp4) | [Fanout](docs/motion/fanout.mp4) |
+| --- | --- | --- |
+| [![Click timing](docs/motion/starbucks.png)](docs/motion/starbucks.mp4) | [![No-show rates](docs/motion/renault.png)](docs/motion/renault.mp4) | [![Revised cross-posts](docs/motion/fanout.png)](docs/motion/fanout.mp4) |
+
 ## What this is
 
 I chose ten marketing problems, supplied the data and set the rules. OpenAI's Codex built version 1: the SQL, Python, analyses, first charts, copy and the walkthrough video. Claude Code then audited and rebuilt it in one orchestrated run. It planned first, then sent each job to the model that suits it. The audit found 17 issues, including two critical ones. The kit that did this work is in the repo, so you can reuse it.
