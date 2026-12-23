@@ -96,3 +96,16 @@ section.masthead{padding:110px 0 155px}.masthead h1{font-size:13.6vw}.cursor{fon
 #ads td small{display:block;color:var(--ink2)}
 #read-study{font-weight:550}
 @media(max-width:840px){.stage{grid-template-columns:1fr}#companies button{padding:9px 12px;font-size:14px}#ads table{font-size:13px}.stage .compare{padding:20px 14px}}
+
+.inline-ad{background:#100b19;color:#faf6ff;border-radius:17px;padding:18px;margin:16px 0;min-width:0;align-self:stretch;text-align:left}
+.inline-ad label{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:15px;font-weight:570;color:#e2ceff}
+.inline-ad select{color:white;background:#292234;border:1px solid #5d5267;padding:7px 10px;border-radius:30px;font:500 14px var(--font);max-width:100%;cursor:pointer}
+.inline-ad blockquote{margin:16px 0;font:480 17px/1.38 var(--font);white-space:pre-line;overflow-wrap:anywhere}
+.inline-ad span{display:inline-block;color:var(--lav);font-size:14px}
+.inline-ad video,.movies .inline-ad video{display:block;aspect-ratio:auto;max-height:340px;width:100%;margin:14px auto 0;object-fit:contain;border-radius:10px;background:#05010c}
+.inline-ad button{margin-top:10px;border:none;background:var(--lav);border-radius:16px;font:550 14px var(--font);padding:8px 12px;cursor:pointer;color:var(--ink)}
+#brief-ad .inline-ad{margin-top:0}
+#brief-ad video{max-height:410px}
+#brief .hero-grid{align-items:start}
+#cards .body,#audit .body,.movies figure{min-width:0}
+@media(max-width:480px){.inline-ad{padding:14px}.inline-ad label{font-size:14px}.inline-ad select{font-size:13px}.card .body{padding:18px}}

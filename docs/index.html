@@ -158,7 +158,7 @@ footer p{max-width:78ch}
   .card:hover{box-shadow:0 6px 24px rgba(14,30,47,.08)}
 }
 </style>
-<link rel="stylesheet" href="design.css"></head>
+<link rel="stylesheet" href="design.css?v=inline1"></head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div id="progress" aria-hidden="true"></div>
@@ -198,7 +198,7 @@ footer p{max-width:78ch}
 </div></section>
 <section id="films"><div class="wrap"><p class="kicker">The audit in motion &nbsp; / &nbsp; Exercise data</p>
 <h2>Three campaign decisions</h2>
-<div class="movies">
+<p class="intro">Watch the analysis first, then compare the campaign ads below each film.</p><div class="movies">
 <figure><video aria-label="Starbucks click timing" playsinline controls preload="none" poster="motion/starbucks.png" src="motion/starbucks.mp4"></video><figcaption><small>04 / Starbucks &nbsp; · &nbsp; 15s</small><h3>Which shot opens the ad?</h3>One second drew 36 of 73 in-video clicks. Test that shot first and compare cost per first order.<a href="#brief">See the edit brief ↗</a></figcaption></figure>
 <figure><video aria-label="Renault no-show comparison" playsinline controls preload="none" poster="motion/renault.png" src="motion/renault.mp4"></video><figcaption><small>07 / Renault &nbsp; · &nbsp; 15s</small><h3>Would reminders help?</h3>Reviewed no-show rates were lower in the Midlands than in London. Test a clearer headline first.<a href="https://github.com/Shotbylu/claude-code-for-marketing/blob/main/07-renault-automotive-lead-to-test-drive-analysis/CASE_STUDY.md">Read the study ↗</a></figcaption></figure>
 <figure><video aria-label="Fanout revised cross-posts" playsinline controls preload="none" poster="motion/fanout.png" src="motion/fanout.mp4"></video><figcaption><small>09 / Fanout &nbsp; · &nbsp; 15s</small><h3>Which report counts?</h3>The signed review cut first cross-posts from 160 to 120. A different ad came out cheapest.<a href="https://github.com/Shotbylu/claude-code-for-marketing/blob/main/09-fanout-marketing-attribution-and-reporting-audit/CASE_STUDY.md">Check the report ↗</a></figcaption></figure>
@@ -235,15 +235,15 @@ document.addEventListener('play',e=>{if(e.target.matches('video'))document.query
         <p class="lede">In the Seattle exercise, 490 of 1,180 playbacks ended before the three-second mark. The next second, the phone screen showing order-ahead, drew the clicks. The same delivery logged 193 clicks in all, so this is a finding about in-video button clicks.</p>
         <p class="lede">The next step is an A/B test, not a conclusion: swap that shot into the opening and keep the cut only if cost per first order falls and seven-day uninstalls stay at or below 10%.</p>
         <div class="cta-row">
-          <a class="btn" href="#ads-Starbucks">Watch the ad</a><a class="btn primary" href="https://github.com/Shotbylu/claude-code-for-marketing/blob/main/04-starbucks-video-creative-performance-analysis/CASE_STUDY.md">Read the edit brief</a>
+          <a class="btn" href="#brief-ad">See the original ad</a><a class="btn primary" href="https://github.com/Shotbylu/claude-code-for-marketing/blob/main/04-starbucks-video-creative-performance-analysis/CASE_STUDY.md">Read the edit brief</a>
           <a class="btn" href="https://github.com/Shotbylu/claude-code-for-marketing/blob/main/playbook/README.md">Open the playbook</a>
           <a class="btn" href="https://github.com/Shotbylu/claude-code-for-marketing">Repo on GitHub</a>
         </div>
       </div>
-      <figure class="figure">
+      <div><div id="brief-ad"></div><figure class="figure">
         <img src="../04-starbucks-video-creative-performance-analysis/outputs/clicks.png" width="1824" height="960" alt="Bar chart of in-video call-to-action clicks by interval for the Starbucks Seattle video. The order-ahead screen between seconds 3 and 4 drew 36 clicks. The opening three seconds drew 14.">
         <figcaption>Source: study 04, outputs/moments.csv. Four measured intervals: 14, 36, 15 and 8 clicks.</figcaption>
-      </figure>
+      </figure></div>
     </div>
     <p class="note">The Starbucks exercise uses the Seattle click data to propose an edit. A controlled test would show whether the edit improves order costs.</p>
   </div>
@@ -305,7 +305,7 @@ document.addEventListener('play',e=>{if(e.target.matches('video'))document.query
   <div class="wrap">
     <p class="kicker">What the audit caught</p>
     <h2 id="audit-h">Six findings from the campaign data</h2>
-    <p class="intro">Each finding links to the company study behind it. Check the metric, the reporting window and the decision it supports.</p>
+    <p class="intro">Compare the ads in each study using the dropdown below the finding. Copy means the dataset supplies the wording without a visual.</p>
     <div class="grid g3">
       <article class="card"><div class="body">
         <span class="sev">Study 01</span>
@@ -460,7 +460,7 @@ document.addEventListener('play',e=>{if(e.target.matches('video'))document.query
   cards.innerHTML=STUDIES.map(function(s){
     return '<article class="card"><img loading="lazy" src="../'+s.dir+'/outputs/'+s.img+'" alt="'+esc(s.alt)+'" width="1824" height="960">'+
       '<div class="body"><span class="tag">'+s.n+' &middot; '+esc(s.skill)+'</span><h3>'+esc(s.brand)+'</h3><p>'+esc(s.find)+'</p>'+
-      '<p class="links"><a href="#ads-'+esc(s.brand)+'">View ads</a><a href="'+GH+'blob/main/'+s.dir+'/CASE_STUDY.md">Case study</a>'+
+      '<p class="links"><a href="#ads-'+esc(s.brand)+'">Delivery details</a><a href="'+GH+'blob/main/'+s.dir+'/CASE_STUDY.md">Case study</a>'+
       '<a href="'+GH+'tree/main/'+s.dir+'">Folder</a>'+
       '<a href="#explore" data-brand="'+esc(s.brand)+'">See rows</a></p></div></article>';
   }).join("");
@@ -583,6 +583,6 @@ document.addEventListener('play',e=>{if(e.target.matches('video'))document.query
   }).catch(fail);
 })();
 </script>
-<script src="ads.js"></script>
+<script src="ads.js?v=inline1"></script>
 </body>
 </html>

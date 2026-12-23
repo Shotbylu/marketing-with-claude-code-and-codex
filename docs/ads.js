@@ -1076,5 +1076,59 @@ document.addEventListener('click',e=>{
  const a=e.target.closest('a[href^="#ads-"]');
  if(a&&a.hash===location.hash)route();
 });
+
+// Pair the findings with the exercise creatives. Keep the comparison local to each card.
+const featured={Ramp:'160',Target:'11',Samsung:'41',Starbucks:'13',IKEA:'03',NVIDIA:'46',Renault:'75',LinkedIn:'131',Fanout:'61',Cursor:'136'};
+function inlineAd(host,brand,first=featured[brand]){
+  const ads=all.filter(a=>a.brand===brand);
+  const box=document.createElement('aside');
+  box.className='inline-ad';
+  box.setAttribute('aria-label',brand+' campaign ad');
+  const label=document.createElement('label');
+  label.textContent=brand+' ad ';
+  const pick=document.createElement('select');
+  pick.setAttribute('aria-label','Compare '+brand+' ads');
+  ads.forEach(a=>pick.add(new Option(a.id.replace('ad_','#')+(a.media?' · Video':' · Copy'),a.id)));
+  label.append(pick);
+  const panel=document.createElement('div');
+  panel.setAttribute('aria-live','polite');
+  box.append(label,panel);
+  const links=host.querySelector(':scope > .links');
+  host.insertBefore(box,links);
+  pick.value='ad_'+first;
+  function render(){
+    const a=ads[pick.selectedIndex];
+    panel.querySelector('video')?.pause();
+    panel.replaceChildren();
+    if(a.media){
+      const v=document.createElement('video');
+      v.controls=true;v.playsInline=true;v.preload='metadata';
+      v.src='../data/'+a.media+'#t=0.1';
+      v.setAttribute('aria-label',brand+' campaign video '+a.id);
+      panel.append(v);
+      if(a.id==='ad_13'){
+        const cue=document.createElement('button');
+        cue.type='button';cue.textContent='▶  Play the order-ahead shot at 0:03';
+        cue.onclick=()=>{v.currentTime=3;v.play().catch(()=>{})};
+        panel.append(cue);
+      }
+    }
+    const quote=document.createElement('blockquote');
+    quote.textContent=a.copy;
+    const cta=document.createElement('span');
+    cta.textContent='CTA · '+a.cta;
+    panel.append(quote,cta);
+  }
+  pick.onchange=render;
+  render();
+}
+document.querySelectorAll('#cards .body').forEach(body=>inlineAd(body,body.querySelector('h3').textContent));
+document.querySelectorAll('#audit .card .body').forEach(body=>{
+  const number=body.querySelector('.sev').textContent.trim().slice(-2);
+  const name=all.find(a=>a.study.startsWith(number+'-')).brand;
+  inlineAd(body,name,number==='09'?'58':number==='02'?'08':featured[name]);
+});
+document.querySelectorAll('.movies figcaption').forEach((caption,i)=>inlineAd(caption,['Starbucks','Renault','Fanout'][i]));
+inlineAd($('brief-ad'),'Starbucks');
 choose('Starbucks');route();
 })();
