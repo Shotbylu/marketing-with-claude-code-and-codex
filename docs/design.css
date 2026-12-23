@@ -19,9 +19,12 @@ section.masthead{text-align:center;padding:clamp(75px,11vh,145px) 0 clamp(158px,
 .masthead h1{color:inherit;letter-spacing:-.065em;font-weight:550;font-size:min(9.3vw,15vh,150px);line-height:1.13;margin:0;max-width:none}
 .masthead p{font-size:17px;line-height:1.4;font-weight:470;color:#aca7b1;max-width:min(540px,89%);margin:40px auto}
 .cursor,.watch{border-radius:60px;background:var(--pale);color:var(--ink);font-weight:530;padding:10px 20px;font-size:16px;display:inline-flex;align-items:center;gap:18px}
-.cursor{position:absolute;background:var(--lav);font-size:14px}
+.headline{z-index:1}.masthead{overflow-x:clip}
+.cursor{position:absolute;z-index:1;background:var(--lav);font-size:14px;pointer-events:none;transform-origin:-17px -10px}
 .first{right:99%;top:20%}.second{left:100%;top:41%;background:var(--pink);color:white}
-.cursor:before{content:"";position:absolute;left:-17px;top:-10px;width:20px;height:20px;clip-path:polygon(0 0,100% 36%,52% 52%,36% 100%);background:var(--lav)}
+.cursor:before{content:"";position:absolute;left:-17px;top:-10px;width:20px;height:20px;clip-path:polygon(0 0,100% 36%,52% 52%,36% 100%);background:inherit}
+.selection{position:absolute;opacity:0;border:2px solid;border-radius:4px;background:color-mix(in srgb,currentColor 12%,transparent);pointer-events:none}
+.motion{position:absolute;right:3%;bottom:52px;padding:8px;border:0;background:none;color:#aca7b1;font:470 14px var(--font);cursor:pointer}.motion:hover{color:var(--lav)}
 .watch b{background:var(--lav);width:11px;height:11px;border-radius:50%}
 .watch:hover{background:var(--lav)}.watch:hover b{background:var(--pink)}
 .metrics{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:-34px}
@@ -48,9 +51,7 @@ section.masthead{padding:110px 0 155px}.masthead h1{font-size:13.6vw}.cursor{fon
 .masthead p{margin:74px auto 32px;font-size:16px}.metrics.wrap{width:100%;gap:10px}.metrics a{font-size:14px}
 }
 @media(prefers-reduced-motion:no-preference){
-@keyframes drift{to{transform:translate(6px,-9px)}}
 @keyframes appear{from{opacity:0;transform:translateY(25px)}}
-.cursor{animation:drift 2s ease-in-out 2 alternate}.second{animation-direction:alternate-reverse}
 .masthead h1,.watch,.masthead p{animation:appear .7s both}.masthead p{animation-delay:.13s}.watch{animation-delay:.22s}
 .metrics a,.watch,.card{transition:transform .3s,background .3s}.metrics a:hover,.card:hover,.watch:hover{transform:translateY(-5px)}
 @supports(animation-timeline:view()){.movies figure,.card,.steps li{animation:appear linear both;animation-timeline:view();animation-range:entry 0% entry 20%}}

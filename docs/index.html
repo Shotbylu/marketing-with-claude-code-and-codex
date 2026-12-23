@@ -14,8 +14,8 @@
 <meta property="og:url" content="https://shotbylu.github.io/marketing-with-claude-code-and-codex/docs/">
 <meta property="og:image" content="https://shotbylu.github.io/marketing-with-claude-code-and-codex/docs/share.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="base.css?v=title2">
-<link rel="stylesheet" href="design.css?v=title2">
+<link rel="stylesheet" href="base.css?v=cursors1">
+<link rel="stylesheet" href="design.css?v=cursors1">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -266,8 +266,8 @@
   </div>
 </footer>
 
-<script src="ads-data.js?v=title2"></script>
-<script src="ads.js?v=title2"></script>
+<script src="ads-data.js?v=cursors1"></script>
+<script src="ads.js?v=cursors1"></script>
 <script>
 // Old links to sections that moved to the ads library
 const moved=location.hash.match(/^#(ads|explore|overview)(?:-(.+))?$/);
@@ -287,6 +287,56 @@ b.onclick=()=>{player.querySelector('div').replaceChildren(v);player.showModal()
 
 // after the film player, which claims every video inside .movies
 document.querySelectorAll('[data-ad]').forEach(el=>inlineAd(el,...el.dataset.ad.split(':')));
+
+// the masthead cursors work on the page: go to a word, drag a box over it, think, move on
+const hero=document.querySelector('.masthead'),stage=hero.querySelector('.headline');
+if(matchMedia('(prefers-reduced-motion:no-preference)').matches){
+  const live=new Set();let paused=false,seen=true;
+  const play=async(el,frames,duration,easing='ease-in-out')=>{
+    const a=el.animate(frames,{duration,easing});live.add(a);if(paused||!seen)a.pause();
+    await a.finished;live.delete(a);
+  };
+  const sync=()=>live.forEach(a=>paused||!seen?a.pause():a.play());
+  const find=(sel,word)=>{ // where the word sits now, relative to the headline
+    const el=hero.querySelector(sel),walk=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),r=document.createRange();
+    let n,i;while((n=walk.nextNode())&&(i=n.data.indexOf(word))<0);
+    r.setStart(n,i);r.setEnd(n,i+word.length);
+    const b=r.getBoundingClientRect(),s=stage.getBoundingClientRect();
+    const trim=sel==='h1'?parseFloat(getComputedStyle(el).fontSize)*.16:-3; // title line boxes are taller than the letters
+    return{x:b.left-s.left-5,y:b.top-s.top+trim,w:b.width+10,h:b.height-2*trim};
+  };
+  const work=async(cursor,jobs,delay)=>{
+    const box=stage.appendChild(document.createElement('i'));box.className='selection';box.style.color=getComputedStyle(cursor).backgroundColor;
+    const wait=ms=>play(cursor,[],ms);
+    let at=[0,0];
+    const move=(to,ms,bend=0)=>{
+      const [a,b]=at,[c,d]=at=to;cursor.style.translate=c+'px '+d+'px';
+      const mid=(a+c)/2+(d-b)*bend+'px '+((b+d)/2-(c-a)*bend)+'px';
+      return play(cursor,bend?[{translate:a+'px '+b+'px',easing:'ease-in'},{translate:mid,easing:'ease-out'},{translate:c+'px '+d+'px'}]:[{translate:a+'px '+b+'px'},{translate:c+'px '+d+'px'}],ms||450+Math.hypot(c-a,d-b),bend?'linear':'ease-in-out');
+    };
+    const tip=(x,y)=>[Math.min(x+17,innerWidth-8-cursor.offsetWidth-stage.getBoundingClientRect().left)-cursor.offsetLeft,y+10-cursor.offsetTop]; // keep the label on screen
+    const press=()=>play(cursor,[{scale:1},{scale:.86},{scale:1}],220);
+    await wait(delay);
+    for(;;){
+      for(const job of jobs){
+        let t=find(...job);await move(tip(t.x,t.y),0,.12);
+        await press();t=find(...job);
+        Object.assign(box.style,{left:t.x+'px',top:t.y+'px',width:t.w+'px',height:t.h+'px',opacity:1});
+        await Promise.all([move(tip(t.x+t.w,t.y+t.h),650),play(box,[{width:0,height:0},{width:t.w+'px',height:t.h+'px'}],650)]);
+        await wait(500+Math.random()*900);await press();
+        box.style.opacity=0;await play(box,[{opacity:1},{opacity:0}],220);
+      }
+      await move([0,0],0,-.12);await wait(1200+Math.random()*1200);
+    }
+  };
+  document.fonts.ready.then(()=>{
+    work(hero.querySelector('.first'),[['h1','Marketing'],['p','advertising'],['h1','Codex']],900);
+    work(hero.querySelector('.second'),[['h1','Claude Code'],['h1','with'],['.plain','ads library']],1700);
+  });
+  const stop=hero.appendChild(document.createElement('button'));stop.className='motion';stop.type='button';stop.textContent='Pause motion';
+  stop.onclick=()=>{paused=!paused;stop.textContent=paused?'Play motion':'Pause motion';sync()};
+  new IntersectionObserver(([e])=>{seen=e.isIntersecting;sync()}).observe(hero);
+}
 
 // scroll progress
 const bar=document.getElementById('progress');
