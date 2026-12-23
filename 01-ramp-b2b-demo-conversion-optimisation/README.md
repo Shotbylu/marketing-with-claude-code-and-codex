@@ -1,6 +1,6 @@
 # Ramp | Which opening line got more qualified companies to a demo?
 
-[Claude Code for Marketing](../README.md) · Lungelo Sibisi · Rollout brief
+[Claude Code for Marketing](../README.md) · Rollout brief
 
 | **Brand** | Ramp |
 |---|---|

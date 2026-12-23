@@ -1,9 +1,6 @@
 # Claude Code for Marketing: analyst rules
 
-This repo shows how a paid media specialist (Lungelo Sibisi, South Africa) uses Claude Code to
-check marketing data and write decisions. Ten studies use HackerRank exercise data. Study 11
-and `real-work/` use the owner's real client figures. Study 11 is summary figures from his CV and campaign records, with no customer-level data in the repo. Clone it, read these rules,
-then use the agents, skills and commands below.
+Use these rules to check the ten HackerRank marketing studies against the exercise dataset.
 
 ## Rules
 
@@ -19,9 +16,7 @@ then use the agents, skills and commands below.
    Say "suggests" and design a test.
 6. A measured zero is not an unknown. Zero or missing outcomes have no unit cost.
 7. Rand figures use R17.46 per USD and are labelled approximate. Data in the databases is USD.
-8. Keep exercise data and real client data apart. Exercise folders are `01` to `10` and use
-   `data/*.sqlite`. Study 11 and `real-work/` are client figures: keep customer and account details out, never mix
-   them into exercise tables, and never invent a client number.
+8. Use only the exercise databases in `data/*.sqlite` and the study folders 01 through 10.
 9. Say what the data cannot show. Every recommendation names one limit and one next step.
 10. Plain words, short sentences, no hype. Do not claim any vendor made or endorses this repo.
 

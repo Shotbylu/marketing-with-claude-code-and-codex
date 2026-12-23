@@ -4,7 +4,7 @@
 
 > **One group-chat ad cleared the 8% return limit in both states. Each cheaper alternative reached 19.05%.**
 
-Lungelo Sibisi set the brief. Codex built the first analysis; Claude Code audited the numbers, corrected the claims and redrew the charts.
+Codex built the first analysis; Claude Code audited the numbers, corrected the claims and redrew the charts.
 
 ## Media plan
 

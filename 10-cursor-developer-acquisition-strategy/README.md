@@ -1,6 +1,6 @@
 # Cursor | Which developer ads can scale without sacrificing quality?
 
-[Claude Code for Marketing](../README.md) · Lungelo Sibisi · Scaling recommendation
+[Claude Code for Marketing](../README.md) · Scaling recommendation
 
 | **Brand** | Cursor |
 |---|---|

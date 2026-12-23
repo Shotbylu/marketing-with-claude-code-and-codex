@@ -4,7 +4,7 @@
 
 > **Plan $77 (about R1,340) per approved market and hold $17 (about R300).**
 
-Lungelo Sibisi set the brief. Codex built the first analysis; Claude Code audited the numbers, corrected the claims and redrew the charts.
+Codex built the first analysis; Claude Code audited the numbers, corrected the claims and redrew the charts.
 
 ## Approval sheet
 

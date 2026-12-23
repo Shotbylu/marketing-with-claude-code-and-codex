@@ -11,7 +11,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data"
-# Exercise studies have a spend plan; real client work (study 11) has no source databases to check.
+# Each study has a spend plan.
 FOLDERS = sorted(p for p in ROOT.glob("[0-9][0-9]-*") if (p / "outputs" / "plan.csv").is_file())
 assert len(FOLDERS) == 10
 
@@ -124,15 +124,7 @@ def check_findings():
         assert (segments.segment_end_ms<=1000*segments.file_seconds+1).all()
 
 
-def check_client_and_report():
-    """The live dashboard covers exercise records only. The real case stays separate."""
-    client = ROOT / "11-b2b-training-lead-generation"
-    src = pd.read_csv(client / "campaign.csv").iloc[0]
-    result = pd.read_csv(client / "outputs/results.csv").iloc[0]
-    assert (src.leads, src.cpl_zar, src.months, src.conversion_lift_pct) == (85, 340, 3, 18)
-    close(src.leads * src.cpl_zar, result.implied_spend_zar)
-    close(round(src.leads / src.months, 2), result.mean_leads_per_month)
-    assert len(list((client / "outputs").glob("*.png"))) == 2
+def check_report():
     export = pd.read_csv(ROOT / "dashboard/portfolio_results.csv")
     assert len(export) == 113 and export.case_id.nunique() == 14 and export.brand.nunique() == 10
     for i in range(1, 11):
@@ -143,9 +135,8 @@ def check_client_and_report():
         close(part.clicks.sum(), raw.clicks.sum())
         close(part.planned_budget_usd.sum(), table(i, "plan").conditional_usd.sum())
     assert not export.loc[export.decision != "clears","planned_budget_usd"].any()
-    assert (ROOT / "walkthrough/starbucks.mp4").stat().st_size > 100000
-    for name in ("CV", "Portfolio"):
-        assert (ROOT / f"resources/Lungelo-Sibisi-{name}.pdf").read_bytes().startswith(b"%PDF-")
+    for film in ("starbucks", "renault", "fanout"):
+        assert (ROOT / "docs" / "motion" / f"{film}.mp4").stat().st_size > 0
 
 
 # Claims check: every number in a headline (callout lines and the root "Key finding" column)
@@ -179,7 +170,7 @@ def claim_pool(folder):
     of two values in one column, or, in tables of up to 12 rows, one column as a % of another in one row. Rand claims are USD x 17.46,
     rounded to the nearest R10 or (the prose is not consistent) the nearest R1."""
     base, derived, pct = [], [], []
-    for path in [*(folder / "outputs").glob("*.csv"), folder / "campaign.csv"]:
+    for path in (folder / "outputs").glob("*.csv"):
         if not path.is_file():
             continue
         raw = pd.read_csv(path)
@@ -266,9 +257,9 @@ def main():
             if "://" not in href and not href.startswith("#"):
                 assert (doc.parent/href.split("#")[0]).exists(), (doc,href)
     check_findings()
-    check_client_and_report()
+    check_report()
     claims = check_claims()
-    print(f"Passed {len(FOLDERS)} exercises, one client case, dashboard export, {len(decisions)} requests, "
+    print(f"Passed {len(FOLDERS)} exercises, dashboard export, {len(decisions)} requests, "
           f"{len(decisions.intersection(examples))} worked allocation checks, all local links and {claims} headline claims.")
 
 

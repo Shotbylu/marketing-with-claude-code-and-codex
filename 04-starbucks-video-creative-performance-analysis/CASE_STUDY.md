@@ -4,7 +4,7 @@
 
 > **Test the order-ahead screen first. It drew 36 of the 73 in-video call-to-action clicks in a single second.**
 
-Lungelo Sibisi set the brief. Codex built the first analysis; Claude Code audited the numbers, corrected the claims and redrew the charts.
+Codex built the first analysis; Claude Code audited the numbers, corrected the claims and redrew the charts.
 
 ## Editing instructions
 

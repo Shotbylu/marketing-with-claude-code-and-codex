@@ -4,7 +4,7 @@
 
 > **Of 46,376 impressions, 962 led to clicks and 89 to qualifying drives. Test a more specific headline.**
 
-Lungelo Sibisi set the brief. Codex built the first analysis; Claude Code audited the numbers, corrected the claims and redrew the charts.
+Codex built the first analysis; Claude Code audited the numbers, corrected the claims and redrew the charts.
 
 ## Copy for the next test
 

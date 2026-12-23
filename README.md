@@ -1,10 +1,9 @@
 # Claude Code for Marketing
 
-**How a marketer uses Claude Code to check AI-built analysis, with a ten-brand portfolio as the worked example.**
+**Ten brand studies from the HackerRank marketing dataset. Explore 113 ad deliveries across 14 campaign briefs.**
 
-By [Lungelo Sibisi](https://www.linkedin.com/in/lungelo-sibisi-6745aa21b/) · Paid media specialist · South Africa
 
-[Site](https://shotbylu.github.io/claude-code-for-marketing/) · [Playbook](playbook/README.md) · [The kit](#use-the-kit) · [CV](resources/Lungelo-Sibisi-CV.pdf) · [Design portfolio](resources/Lungelo-Sibisi-Portfolio.pdf) · [70-second walkthrough](walkthrough/transcript.md)
+[Site](https://shotbylu.github.io/claude-code-for-marketing/docs/) · [Playbook](playbook/README.md) · [The kit](#use-the-kit) · [Dataset overview](dashboard/README.md)
 
 ## Watch the audit
 
@@ -16,15 +15,15 @@ Three silent, 15-second films show how the exercise data changed a marketing dec
 
 ## What this is
 
-I chose ten marketing problems, supplied the data and set the rules. OpenAI's Codex built version 1: the SQL, Python, analyses, first charts, copy and the walkthrough video. Claude Code then audited and rebuilt it in one orchestrated run. It planned first, then sent each job to the model that suits it. The audit found 17 issues, including two critical ones. The kit that did this work is in the repo, so you can reuse it.
+Codex built the original analyses. Claude Code checked the SQL, charts and recommendations against the exercise data. The ten studies show how reporting choices affect marketing decisions.
 
 Claude Code did not write the original analysis code. The lesson is the audit: analysis built by AI needs an independent check before anyone acts on it.
 
-**Not affiliated with or endorsed by Anthropic or OpenAI.** This is an independent personal project.
+This independent project uses exercise data. The findings do not represent verified company results.
 
 ## One second of a Starbucks ad
 
-> **My brief:** second-by-second video retention and click analysis. Tie it to the real video file and recommend an opening-shot change with a timestamp.
+> **Brief** — Use retention and click data to recommend an opening shot.
 
 In the Seattle exercise, 490 of 1,180 playbacks ended before the three-second mark. The next second, the phone screen showing order-ahead, drew 36 of the 73 in-video CTA clicks. The same delivery logged 193 clicks in all, so the claim is about in-video button clicks, not every click.
 
@@ -32,9 +31,9 @@ In the Seattle exercise, 490 of 1,180 playbacks ended before the three-second ma
 
 **The next step is an A/B test.** Swap the first second with the phone shot and hold everything else fixed. Keep the new cut only if it lowers the cost of a fulfilled first app order and seven-day uninstalls stay at or below 10%.
 
-[Edit brief](04-starbucks-video-creative-performance-analysis/CASE_STUDY.md) · [The four measured intervals](04-starbucks-video-creative-performance-analysis/outputs/moments.csv) · [Video transcript](walkthrough/transcript.md)
+[Edit brief](04-starbucks-video-creative-performance-analysis/CASE_STUDY.md) · [Measured intervals](04-starbucks-video-creative-performance-analysis/outputs/moments.csv) · [Short film](docs/motion/starbucks.mp4)
 
-## How I ran Claude Code on this repo
+## How Claude Code checked the dataset
 
 One run, planned before any work started. Cheap models did the counting, the strongest model did the judging, and a mid-tier model did the building.
 
@@ -42,25 +41,24 @@ One run, planned before any work started. Cheap models did the counting, the str
 |---|---|---|---|
 | 1. Plan | Plan mode | Wrote the plan, the order of work and which model gets which job, before touching a file. | A plan to approve before any file changed. |
 | 2. Inventory | Haiku (subagent) | Counted every mention of the version 1 build tool and checked every local link. | 92 mentions to reword. 442 local links, none broken. |
-| 3. Audit | Opus (subagent) | Recomputed every number and claim from the CSVs, the databases and the CV. | 17 issues: 2 critical, 10 major, 5 minor. |
+| 3. Audit | Opus (subagent) | Checked claims against the source tables. | Found duplicate reports and inconsistent denominators. |
 | 4. Rebuild | Sonnet (subagents) | Rebuilt the chart system to a [house style](.claude/skills/chart-house-style/SKILL.md), redrew every chart, added a headline claims check to [verify.py](verify.py) and built the kit. | Charts follow one style, with the finding as the title. Every headline number must now trace to a CSV. |
 | 5. Front door | Sonnet | Wrote this page, the [playbook](playbook/README.md) and the site. | One front door, one playbook, one site, all from the same audited figures. |
 | 6. Consistency sweep | Haiku (subagent) | Made every page agree with the corrected study pages. | 31 wording fixes across the README, playbook, site and kit. |
-| 7. Final review | Opus (subagent) | Re-checked every headline against the CSVs and each audit finding against the pages. | All 10 headlines matched the CSVs. 14 of 17 findings fixed on the page, 2 accepted with sources stated (Mazda budget and model ranges), 1 left open and stated (two lead counts on my CV). It also caught a stale portfolio PDF and loose wording, fixed before publishing. |
+| 7. Final review | Opus (subagent) | Compared each headline with its CSV. | All ten matched. |
 
 Haiku and Opus ran as read-only subagents. Opus is slower and costs more, so it only did the audit and the review, where a missed error is expensive.
 
 ### What the audit caught
 
-The five most instructive findings. The audit found 17 in all. Each item below links to the study it affects.
+Six examples show how an audit can change a campaign decision.
 
-- **The repo's CV named a client beside study 11's figures** (critical). Study 11 now describes a South African B2B training provider, using summary figures from my CV and campaign records, with no customer-level data in the repo. [Study 11](11-b2b-training-lead-generation/CASE_STUDY.md).
+- **[Ramp](01-ramp-b2b-demo-conversion-optimisation/CASE_STUDY.md)** — Qualified attendees rose from 44 of 186 bookings to 100 of 145. No-show rates stayed near 19% in both groups. The new opener attracted a better fit.
 - **Target's 6% late-delivery check used the wrong base.** It divides by units ordered, not net units kept. On net units all four options would exceed 6%, and about three in four ordered units did not survive cancellations and returns. [Target](02-target-apple-product-profitability-analysis/CASE_STUDY.md).
 - **Renault's reminder aimed at the wrong cause.** Reviewed no-shows are lower in the Midlands (5 of 39, 12.8%) than in London (6 of 41, 14.6%), so the lower drive rate is not a no-show problem. [Renault](07-renault-automotive-lead-to-test-drive-analysis/CASE_STUDY.md).
 - **Fanout's 212 was never reported.** It is a stacked total. The first snapshot showed 160 first cross-posts and the signed review cut that to 120. [Fanout](09-fanout-marketing-attribution-and-reporting-audit/CASE_STUDY.md).
 - **Starbucks' "36 of 73" left out the other clicks.** The 73 are in-video CTA clicks. The delivery logged 193 in all, so the phone shot drew 18.7% of all its clicks. [Starbucks](04-starbucks-video-creative-performance-analysis/CASE_STUDY.md).
-
-Also caught: a Mazda budget figure missing from the public CV, now sourced to my master CV and labelled as a total, not the cost of the enquiries; Ramp's gain being qualification rather than attendance, a Cursor copy line already running in a failed ad, and pass or fail calls resting on 15 to 25 reviewed orders.
+- **[Cursor](10-cursor-developer-acquisition-strategy/CASE_STUDY.md)** — Ad 136 already used the suggested line. Four of 21 starters failed the test on the West Coast. Try the line on ad 137 and track failures alongside cost.
 
 ## Use the kit
 
@@ -114,15 +112,6 @@ The [reporting table](dashboard/portfolio_results.csv) joins 113 ad deliveries f
 
 [Interactive Looker Studio dashboard](https://datastudio.google.com/reporting/4ffd2d75-999a-4e48-9619-33cc135b4428/page/tEnnC) · [See results without signing in](dashboard/README.md) · [Export script](dashboard/export.py)
 
-## My own campaign results
-
-I work in paid search, paid social and reporting with GA4 and Looker Studio. These results come from my professional experience, not from the exercises.
-
-- **[Mazda Southern Africa](real-work/CASE_STUDY.md):** 210 test-drive enquiries and 140 dealer leads in three months. The two counts may not describe the same customers, so the case study shows how to match them before quoting a conversion rate.
-- **[B2B training provider](11-b2b-training-lead-generation/CASE_STUDY.md):** 85 leads at R340 each in three months. The case study shows what four summary figures can and cannot tell a client.
-
-[LinkedIn](https://www.linkedin.com/in/lungelo-sibisi-6745aa21b/) · [CV](resources/Lungelo-Sibisi-CV.pdf) · [Design portfolio](resources/Lungelo-Sibisi-Portfolio.pdf)
-
 ## Data and method
 
 The studies use eight SQLite databases and 14 independent requests. Each request has its own outcome, deadline, quality limit and budget. A result counts as confirmed only when its settlement date is on or before the request's cutoff. The source reports carry no settlement dates for the populated figures, so every plan is conditional. **No proposed spend has dated confirmation.** Dollar figures are USD. Approximate rand figures use a fixed R17.46 per dollar.
@@ -149,4 +138,4 @@ On any platform with an active Python environment, run `python run_all.py`. Use 
 
 ## Credits and disclaimer
 
-Built by Lungelo Sibisi. Version 1 was built by OpenAI's Codex. The audit and rebuild were done with Claude Code. This is an independent personal project. It is not affiliated with, endorsed by or made by Anthropic or OpenAI. Claude is a trademark of Anthropic. The ten exercises use HackerRank sample data. Recommendations are proposals and are not investment or business advice. The [walkthrough video](walkthrough/transcript.md) is the unchanged v1 that Codex produced.
+Independent exercise analysis using Codex and Claude Code. No affiliation with or endorsement by Anthropic or OpenAI.

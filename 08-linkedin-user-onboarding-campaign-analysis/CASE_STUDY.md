@@ -4,7 +4,7 @@
 
 > **A first publication cost $5.82 (about R100) in Texas and $8.15 (about R140) in New York.**
 
-Lungelo Sibisi set the brief. Codex built the first analysis; Claude Code audited the numbers, corrected the claims and redrew the charts.
+Codex built the first analysis; Claude Code audited the numbers, corrected the claims and redrew the charts.
 
 ## Two versions for New York
 

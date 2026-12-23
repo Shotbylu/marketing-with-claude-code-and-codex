@@ -4,7 +4,7 @@
 
 > **Both cheapest ads failed the quality check. The alternatives can take $152 (about R2,650).**
 
-Lungelo Sibisi set the brief. Codex built the first analysis; Claude Code audited the numbers, corrected the claims and redrew the charts.
+Codex built the first analysis; Claude Code audited the numbers, corrected the claims and redrew the charts.
 
 ## Creative test
 

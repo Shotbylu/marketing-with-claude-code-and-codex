@@ -14,7 +14,7 @@ Write for a busy client or manager. Plain words, short sentences, no hype.
 3. Take every number from a CSV. Use the conditional or strict view and say which. Pending results are written as pending.
 4. State the quality limit and whether the pick passes it.
 5. Give one limit (what the data cannot show) and one next step with an owner or date if the study has them.
-6. Rand figures: R17.46 per USD, labelled approximate. Client studies: no client name, use the study's own label (study 11: 'South African B2B training provider').
+6. Rand figures: R17.46 per USD, labelled approximate.
 7. Do not send it. Return the text for the owner to review.
 
 ## Template

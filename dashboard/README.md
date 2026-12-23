@@ -1,6 +1,6 @@
 # Claude Code for Marketing | Paid media dashboard
 
-[Lungelo Sibisi](../README.md) · Reporting and campaign planning · HackerRank exercises
+[Claude Code for Marketing](../README.md) · Reporting and campaign planning · HackerRank exercises
 
 The question was where the money went and which placements could qualify for another booking. Codex combined ten project exports into one table and built the Looker Studio report. Claude Code later checked that the joins preserve spend and clicks. Start with the figures below or open the report to filter by brand and decision.
 
@@ -49,7 +49,7 @@ Reset both filters to see the full exercise sample. The table shows media spend 
 | closed | The placement has no spend capacity. |
 | zero outcomes | The latest report records no qualifying conversions. |
 
-The dashboard includes 113 exercise deliveries across 14 independent requests. Historical totals describe the sample. The budgets belong to separate briefs, and the different success events cannot be added into a meaningful conversion total. The real training campaign is excluded. [Read the settlement assumptions](../portfolio/README.md).
+The dashboard includes 113 exercise deliveries across 14 independent requests. Historical totals describe the sample. The budgets belong to separate briefs, and the different success events cannot be added into a meaningful conversion total. [Read the settlement assumptions](../portfolio/README.md).
 
 ## Try this reporting prompt
 

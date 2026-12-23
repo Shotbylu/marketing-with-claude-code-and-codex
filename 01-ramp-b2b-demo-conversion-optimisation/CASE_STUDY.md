@@ -4,7 +4,7 @@
 
 > **The new opener cut cost per qualified attended demo by 56%, even though bookings fell.**
 
-Lungelo Sibisi set the brief. Codex built the first analysis; Claude Code audited the numbers, corrected the claims and redrew the charts.
+Codex built the first analysis; Claude Code audited the numbers, corrected the claims and redrew the charts.
 
 ## Copy brief
 

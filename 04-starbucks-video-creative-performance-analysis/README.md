@@ -1,6 +1,6 @@
 # Starbucks | Which second of the ad would you move to the front?
 
-[Claude Code for Marketing](../README.md) · Lungelo Sibisi · Video edit brief
+[Claude Code for Marketing](../README.md) · Video edit brief
 
 | **Brand** | Starbucks |
 |---|---|
@@ -32,7 +32,7 @@ Match the Seattle video to its measured intervals. Find where viewers left and w
 
 ![Call-to-action clicks by measured video interval](outputs/clicks.png)
 
-[Watch the 70-second walkthrough](../walkthrough/starbucks.mp4) · [Read the transcript](../walkthrough/transcript.md)
+[Watch the click analysis](../docs/motion/starbucks.mp4)
 
 ## Check the analysis
 

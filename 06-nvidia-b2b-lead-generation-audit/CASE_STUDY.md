@@ -4,7 +4,7 @@
 
 > **One zero followed a completed review. The other still had four days left to run.**
 
-Lungelo Sibisi set the brief. Codex built the first analysis; Claude Code audited the numbers, corrected the claims and redrew the charts.
+Codex built the first analysis; Claude Code audited the numbers, corrected the claims and redrew the charts.
 
 ## Dashboard labels
 

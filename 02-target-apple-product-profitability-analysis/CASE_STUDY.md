@@ -4,7 +4,7 @@
 
 > **AirPods earned $480 (about R8,380) more after ad costs in one comparison, despite selling 48 fewer units.**
 
-Lungelo Sibisi set the brief. Codex built the first analysis; Claude Code audited the numbers, corrected the claims and redrew the charts.
+Codex built the first analysis; Claude Code audited the numbers, corrected the claims and redrew the charts.
 
 ## Buyer’s note
 

@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Claude Code for Marketing: how a marketer checks AI-built analysis</title>
+<title>Claude Code for Marketing | Ten brand studies</title>
 <link rel="icon" href="data:,">
-<meta name="description" content="How a paid media specialist used Claude Code to audit and rebuild a ten-brand marketing portfolio first built by Codex. The audit found 17 issues. The kit is free to reuse.">
+<meta name="description" content="Explore 113 ad deliveries across ten brands in the HackerRank marketing dataset. Compare campaigns, check the evidence and review six audit findings.">
 <style>
 :root{
   --ink:#0E1E2F; --ink2:#5B6B7B; --grid:#E3E8EE; --context:#B9C4CF;
@@ -165,10 +165,10 @@ footer p{max-width:78ch}
 
 <header class="top" id="top">
 <div class="wrap">
-<div class="out"><a href="https://github.com/Shotbylu/claude-code-for-marketing">GitHub</a><a href="https://www.linkedin.com/in/lungelo-sibisi-6745aa21b/">LinkedIn</a></div>
-<a class="mark" href="#top">Shotbylu<span>.</span></a>
+<div class="out"><a href="https://github.com/Shotbylu/claude-code-for-marketing">GitHub</a><a href="#studies">Studies</a></div>
+<a class="mark" href="#top">Ad studies<span>.</span></a>
 <details id="menu"><summary aria-label="Section menu"><i></i><i></i><i></i></summary>
-<nav aria-label="Sections"><a href="#films">Films</a><a href="#brief">Starbucks brief</a><a href="#run">The run</a><a href="#audit">Audit findings</a><a href="#studies">Ten studies</a><a href="#explore">Explore data</a><a href="#video">Walkthrough</a><a href="#kit">The kit</a><a href="#results">My results</a></nav></details>
+<nav aria-label="Sections"><a href="#films">Films</a><a href="#brief">Starbucks brief</a><a href="#run">The run</a><a href="#audit">Audit findings</a><a href="#studies">Ten studies</a><a href="#explore">Explore data</a><a href="#kit">The kit</a></nav></details>
 </div></header>
 <main id="main">
 <section class="masthead">
@@ -176,19 +176,19 @@ footer p{max-width:78ch}
 <h1>Claude Code<br>for Marketing</h1>
 <span class="cursor first" aria-hidden="true">Codex</span><span class="cursor second" aria-hidden="true">Claude</span>
 </div>
-<p>I gave Codex ten marketing briefs and asked Claude Code to audit the results. It found 17 issues. Three of them changed what I’d test, edit or report.</p>
+<p>Which ad deserves the next round of spend? Explore ten brands in the HackerRank marketing dataset and see how the answer changes when you check the numbers.</p>
 <a href="#films" class="watch">Watch the films <b></b></a>
 </section>
 <div class="metrics wrap">
-<a href="#studies"><strong>10</strong>Brand studies</a><a href="#explore"><strong>113</strong>Ad deliveries</a><a href="#audit"><strong>17</strong>Audit findings</a><a href="#audit"><strong>02</strong>Critical issues</a>
+<a href="#studies"><strong>10</strong>Brand studies</a><a href="#explore"><strong>113</strong>Ad deliveries</a><a href="#overview"><strong>14</strong>Campaign briefs</a><a href="#audit"><strong>06</strong>Featured findings</a>
 </div>
 <section id="films"><div class="wrap"><p class="kicker">The audit in motion &nbsp; / &nbsp; Exercise data</p>
-<h2>Three calls I’d rethink</h2>
+<h2>Three campaign decisions</h2>
 <div class="movies">
 <figure><video aria-label="Starbucks click timing" playsinline controls preload="none" poster="motion/starbucks.png" src="motion/starbucks.mp4"></video><figcaption><small>04 / Starbucks &nbsp; · &nbsp; 15s</small><h3>Which shot opens the ad?</h3>One second drew 36 of 73 in-video clicks. Test that shot first and compare cost per first order.<a href="#brief">See the edit brief ↗</a></figcaption></figure>
-<figure><video aria-label="Renault no-show comparison" playsinline controls preload="none" poster="motion/renault.png" src="motion/renault.mp4"></video><figcaption><small>07 / Renault &nbsp; · &nbsp; 15s</small><h3>Would reminders help?</h3>Reviewed no-show rates were lower in the Midlands than in London. I’d test a clearer headline first.<a href="https://github.com/Shotbylu/claude-code-for-marketing/blob/main/07-renault-automotive-lead-to-test-drive-analysis/CASE_STUDY.md">Read the study ↗</a></figcaption></figure>
+<figure><video aria-label="Renault no-show comparison" playsinline controls preload="none" poster="motion/renault.png" src="motion/renault.mp4"></video><figcaption><small>07 / Renault &nbsp; · &nbsp; 15s</small><h3>Would reminders help?</h3>Reviewed no-show rates were lower in the Midlands than in London. Test a clearer headline first.<a href="https://github.com/Shotbylu/claude-code-for-marketing/blob/main/07-renault-automotive-lead-to-test-drive-analysis/CASE_STUDY.md">Read the study ↗</a></figcaption></figure>
 <figure><video aria-label="Fanout revised cross-posts" playsinline controls preload="none" poster="motion/fanout.png" src="motion/fanout.mp4"></video><figcaption><small>09 / Fanout &nbsp; · &nbsp; 15s</small><h3>Which report counts?</h3>The signed review cut first cross-posts from 160 to 120. A different ad came out cheapest.<a href="https://github.com/Shotbylu/claude-code-for-marketing/blob/main/09-fanout-marketing-attribution-and-reporting-audit/CASE_STUDY.md">Check the report ↗</a></figcaption></figure>
-</div><a class="btn" href="#video">Watch the original 70-second walkthrough ↓</a></div></section>
+</div><a class="btn" href="#studies">Explore all ten brands ↓</a></div></section>
 <dialog id="cinema" aria-label="Film player"><button type="button">Close ×</button><div></div></dialog>
 <script>
 const player=document.querySelector('#cinema');
@@ -231,21 +231,21 @@ document.addEventListener('play',e=>{if(e.target.matches('video'))document.query
         <figcaption>Source: study 04, outputs/moments.csv. Four measured intervals: 14, 36, 15 and 8 clicks.</figcaption>
       </figure>
     </div>
-    <p class="note"><strong>What this is.</strong> OpenAI's Codex built version 1 of this portfolio: the SQL, Python, analyses, first charts, copy and the 70-second video. Claude Code then audited and rebuilt it in one orchestrated run. It did not write the original analysis code. The point of the site is the audit: AI-built analysis needs an independent check.</p>
+    <p class="note">The Starbucks exercise uses the Seattle click data to propose an edit. A controlled test would show whether the edit improves order costs.</p>
   </div>
 </section>
 
 <!-- THE RUN -->
 <section id="run" aria-labelledby="run-h">
   <div class="wrap">
-    <p class="kicker">How I ran Claude Code on this repo</p>
+    <p class="kicker">How Claude Code checked the dataset</p>
     <h2 id="run-h">Plan first, then the right model for each job</h2>
     <p class="intro">Cheap models did the counting. The strongest model did the judging. A mid-tier model did the building. Subagents are helpers with their own instructions, and each file says which model it uses.</p>
     <ol class="timeline">
       <li>
         <span class="dot" aria-hidden="true">1</span>
         <div class="step-head"><h3>Plan</h3><span class="chip plan">Plan mode</span></div>
-        <p class="step-body">Wrote the plan, the order of work and which model gets which job before touching a file. I approved it first.</p>
+        <p class="step-body">Set the order of the checks and assigned each task before editing the analyses.</p>
       </li>
       <li>
         <span class="dot" aria-hidden="true">2</span>
@@ -256,8 +256,8 @@ document.addEventListener('play',e=>{if(e.target.matches('video'))document.query
       <li>
         <span class="dot" aria-hidden="true">3</span>
         <div class="step-head"><h3>Audit</h3><span class="chip opus">Opus</span></div>
-        <p class="step-body">Recomputed every number and claim from the CSVs, the source databases and the CV. A missed error is costly, so the strongest model.</p>
-        <p class="found"><span class="num">17</span> issues: <span class="num">2</span> critical, <span class="num">10</span> major, <span class="num">5</span> minor.</p>
+        <p class="step-body">Checked claims against the study CSVs and source databases.</p>
+        <p class="found">The review flagged mismatched denominators, duplicate reports and unsupported recommendations.</p>
       </li>
       <li>
         <span class="dot" aria-hidden="true">4</span>
@@ -280,7 +280,7 @@ document.addEventListener('play',e=>{if(e.target.matches('video'))document.query
         <span class="dot" aria-hidden="true">7</span>
         <div class="step-head"><h3>Final review</h3><span class="chip opus">Opus</span></div>
         <p class="step-body">Re-checked every headline against the CSVs and each audit finding against the pages.</p>
-        <p class="found">All 10 headlines matched the CSVs. 14 of 17 findings fixed on the page, 2 accepted with sources stated (Mazda budget and model ranges), 1 left open and stated (two lead counts on my CV). It also caught a stale portfolio PDF and loose wording, fixed before publishing.</p>
+        <p class="found">All ten study headlines matched their CSVs.</p>
       </li>
     </ol>
   </div>
@@ -290,44 +290,44 @@ document.addEventListener('play',e=>{if(e.target.matches('video'))document.query
 <section id="audit" class="audit" aria-labelledby="audit-h">
   <div class="wrap">
     <p class="kicker">What the audit caught</p>
-    <h2 id="audit-h">Five findings worth stealing for your own work</h2>
-    <p class="intro">The audit found 17 issues in all. These five show the kind of error AI-built analysis hides. Each links to the study it affects.</p>
+    <h2 id="audit-h">Six findings from the campaign data</h2>
+    <p class="intro">Each finding links to the company study behind it. Check the metric, the reporting window and the decision it supports.</p>
     <div class="grid g3">
-      <article class="card crit"><div class="body">
-        <span class="sev crit">Critical</span>
-        <h3>The repo's CV named a client beside study 11's figures</h3>
-        <p>The CV in the repo names the client beside the same figures. Study 11 now describes a South African B2B training provider, using summary figures from my CV and campaign records, with no customer-level data in the repo.</p>
-        <p class="links"><a href="https://github.com/Shotbylu/claude-code-for-marketing/blob/main/11-b2b-training-lead-generation/CASE_STUDY.md">Study 11</a></p>
+      <article class="card"><div class="body">
+        <span class="sev">Study 01</span>
+        <h3>Ramp attracted more qualified demo attendees</h3>
+        <p>Qualified attendees rose from 44 of 186 bookings to 100 of 145. No-show rates stayed near 19% in both groups. The new opener attracted a better fit.</p>
+        <p class="links"><a href="https://github.com/Shotbylu/claude-code-for-marketing/blob/main/01-ramp-b2b-demo-conversion-optimisation/CASE_STUDY.md">Read study 01</a></p>
       </div></article>
       <article class="card"><div class="body">
-        <span class="sev">Major</span>
+        <span class="sev">Study 02</span>
         <h3>Target's 6% late-delivery check used the wrong base</h3>
         <p>It divides by units ordered, not net units kept. On net units all four options would exceed 6%, and about three in four ordered units did not survive cancellations and returns.</p>
         <p class="links"><a href="https://github.com/Shotbylu/claude-code-for-marketing/blob/main/02-target-apple-product-profitability-analysis/CASE_STUDY.md">Study 02</a></p>
       </div></article>
       <article class="card"><div class="body">
-        <span class="sev">Major</span>
+        <span class="sev">Study 07</span>
         <h3>Renault's reminder aimed at the wrong cause</h3>
         <p>Reviewed no-shows are lower in the Midlands (5 of 39, 12.8%) than in London (6 of 41, 14.6%), so the lower drive rate is not a no-show problem.</p>
         <p class="links"><a href="https://github.com/Shotbylu/claude-code-for-marketing/blob/main/07-renault-automotive-lead-to-test-drive-analysis/CASE_STUDY.md">Study 07</a></p>
       </div></article>
       <article class="card"><div class="body">
-        <span class="sev">Minor</span>
+        <span class="sev">Study 09</span>
         <h3>Fanout's 212 was never reported</h3>
         <p>It is a stacked total. The first snapshot showed 160 first cross-posts and the signed review cut that to 120.</p>
         <p class="links"><a href="https://github.com/Shotbylu/claude-code-for-marketing/blob/main/09-fanout-marketing-attribution-and-reporting-audit/CASE_STUDY.md">Study 09</a></p>
       </div></article>
       <article class="card"><div class="body">
-        <span class="sev">Major</span>
-        <h3>"36 of 73" left out the other clicks</h3>
+        <span class="sev">Study 04</span>
+        <h3>Starbucks recorded two different click totals</h3>
         <p>The 73 are in-video CTA clicks. The delivery logged 193 in all, so the phone shot drew 18.7% of all its clicks.</p>
         <p class="links"><a href="https://github.com/Shotbylu/claude-code-for-marketing/blob/main/04-starbucks-video-creative-performance-analysis/CASE_STUDY.md">Study 04</a></p>
       </div></article>
       <article class="card"><div class="body">
-        <span class="sev">Also caught</span>
-        <h3>Smaller traps</h3>
-        <p>A Mazda budget figure missing from the public CV, now sourced to my master CV and labelled as a total. Ramp's gain being qualification, not attendance. A Cursor copy line already running in a failed ad. Pass or fail calls resting on 15 to 25 reviewed orders.</p>
-        <p class="links"><a href="https://github.com/Shotbylu/claude-code-for-marketing/blob/main/playbook/README.md#7-make-a-reviewer-argue-against-the-answer">How to ask for this</a></p>
+        <span class="sev">Study 10</span>
+        <h3>Cursor had already tested the proposed copy</h3>
+        <p>Ad 136 already used the suggested line. Four of 21 starters failed the test on the West Coast. Try the line on ad 137 and track failures alongside cost.</p>
+        <p class="links"><a href="https://github.com/Shotbylu/claude-code-for-marketing/blob/main/10-cursor-developer-acquisition-strategy/CASE_STUDY.md">Read study 10</a></p>
       </div></article>
     </div>
   </div>
@@ -381,19 +381,6 @@ document.addEventListener('play',e=>{if(e.target.matches('video'))document.query
   </div>
 </section>
 
-<!-- WALKTHROUGH -->
-<section id="video" aria-labelledby="video-h">
-  <div class="wrap">
-    <p class="kicker">Walkthrough, version 1</p>
-    <h2 id="video-h">The 70-second video Codex made</h2>
-    <p class="intro">This is the version 1 walkthrough, unchanged. Codex produced it before the Claude Code audit.</p>
-    <video controls preload="none" aria-describedby="video-note">
-      <source src="../walkthrough/starbucks.mp4" type="video/mp4">
-      Your browser cannot play this video. <a href="../walkthrough/starbucks.mp4">Download the MP4</a>.
-    </video>
-    <p class="hint" id="video-note"><a href="https://github.com/Shotbylu/claude-code-for-marketing/blob/main/walkthrough/transcript.md">Read the transcript</a>. Since the audit, the first-second finding reads 36 of the 73 in-video CTA clicks.</p>
-  </div>
-</section>
 
 <!-- KIT -->
 <section id="kit" class="kit" aria-labelledby="kit-h">
@@ -423,33 +410,6 @@ document.addEventListener('play',e=>{if(e.target.matches('video'))document.query
   </div>
 </section>
 
-<!-- MY RESULTS -->
-<section id="results" aria-labelledby="results-h">
-  <div class="wrap">
-    <p class="kicker">My own campaign results</p>
-    <h2 id="results-h">From my professional work, not the exercises</h2>
-    <p class="intro">I work in paid search, paid social and reporting with GA4 and Looker Studio. These results are mine, kept apart from the exercise data.</p>
-    <div class="grid g2">
-      <article class="card"><div class="body">
-        <span class="tag">Mazda Southern Africa</span>
-        <h3>210 test-drive enquiries and 140 dealer leads in three months</h3>
-        <p>The two counts may not describe the same customers, so the case study shows how to match them before quoting a conversion rate.</p>
-        <p class="links"><a href="https://github.com/Shotbylu/claude-code-for-marketing/blob/main/real-work/CASE_STUDY.md">Read the case study</a></p>
-      </div></article>
-      <article class="card"><div class="body">
-        <span class="tag">B2B training provider</span>
-        <h3>85 leads at R340 each imply about R28,900 in spend. Channel profitability is still unknown.</h3>
-        <p>What four summary figures can and cannot tell a client, and what to collect before a budget increase.</p>
-        <p class="links"><a href="https://github.com/Shotbylu/claude-code-for-marketing/blob/main/11-b2b-training-lead-generation/CASE_STUDY.md">Read the case study</a></p>
-      </div></article>
-    </div>
-    <div class="cta-row">
-      <a class="btn primary" href="https://www.linkedin.com/in/lungelo-sibisi-6745aa21b/">Lungelo Sibisi on LinkedIn</a>
-      <a class="btn" href="../resources/Lungelo-Sibisi-CV.pdf">CV (PDF)</a>
-      <a class="btn" href="../resources/Lungelo-Sibisi-Portfolio.pdf">Design portfolio (PDF)</a>
-    </div>
-  </div>
-</section>
 
 </main>
 
@@ -460,9 +420,8 @@ document.addEventListener('play',e=>{if(e.target.matches('video'))document.query
       <li><a href="https://github.com/Shotbylu/claude-code-for-marketing/blob/main/README.md">README</a></li>
       <li><a href="https://github.com/Shotbylu/claude-code-for-marketing/blob/main/playbook/README.md">Playbook</a></li>
       <li><a href="https://github.com/Shotbylu/claude-code-for-marketing/blob/main/portfolio/README.md">Method</a></li>
-      <li><a href="https://www.linkedin.com/in/lungelo-sibisi-6745aa21b/">LinkedIn</a></li>
     </ul>
-    <p><strong>Not affiliated with or endorsed by Anthropic or OpenAI.</strong> This is an independent personal project by Lungelo Sibisi, paid media specialist, South Africa. Version 1 was built by OpenAI's Codex. The audit and rebuild were done with Claude Code. Anthropic did not make this site.</p>
+    <p>HackerRank exercise data. The findings describe the dataset and do not represent verified company performance. This project is independent of Anthropic and OpenAI.</p>
     <p class="muted">The ten exercises use HackerRank sample data. Recommendations are proposals and are not business advice. Dollar figures are USD. Rand figures are approximate, at a fixed R17.46 per dollar.</p>
   </div>
 </footer>
@@ -515,7 +474,7 @@ document.addEventListener('play',e=>{if(e.target.matches('video'))document.query
           var a=document.querySelector('nav a[href="#'+e.target.id+'"]');if(a)a.setAttribute("aria-current","true");}
       });
     },{rootMargin:"-45% 0px -50% 0px"});
-    ["run","audit","studies","explore","kit","results"].forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el)});
+    ["run","audit","studies","explore","kit"].forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el)});
   }
 
   // CSV parser that handles quoted commas and newlines

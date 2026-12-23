@@ -1,6 +1,6 @@
 # Renault | Where do fleet buyers drop out before a test drive?
 
-[Claude Code for Marketing](../README.md) · Lungelo Sibisi · Ad and dealer copy
+[Claude Code for Marketing](../README.md) · Ad and dealer copy
 
 | **Brand** | Renault |
 |---|---|

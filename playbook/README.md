@@ -1,8 +1,8 @@
 # Claude Code for Marketing: the playbook
 
-[Lungelo Sibisi](../README.md) · [Analysis rules](../portfolio/README.md) · [Dashboard](../dashboard/README.md) · [The kit](../.claude/)
+[Claude Code for Marketing](../README.md) · [Analysis rules](../portfolio/README.md) · [Dashboard](../dashboard/README.md) · [The kit](../.claude/)
 
-This is how I use Claude Code on marketing analysis, with the commands and prompts I used on this repo. Copy them. Version 1 of the portfolio was built by OpenAI's Codex. Claude Code audited and rebuilt it, so the playbook is mostly about **checking** AI-built work, which is the part marketers skip.
+Use these prompts to check the ten HackerRank marketing studies. Codex built the original analyses and Claude Code audited the results.
 
 Not affiliated with or endorsed by Anthropic.
 
@@ -33,7 +33,7 @@ Copy-paste starter for your own project:
 
 ### 2. Plan first
 
-Press **Shift+Tab** until the mode says plan. Claude Code then reads and proposes, and changes nothing until you approve. For this repo I asked for the plan before any edit:
+Start in plan mode and review the proposed checks before editing the studies.
 
 > Plan only, no edits. Audit this portfolio, then rebuild what the audit finds. List the steps, which model does each, what each step writes, and how we will know it is done. Show it to me before you start.
 
@@ -46,7 +46,7 @@ A subagent is a helper with its own instructions and its own context. You pick i
 | Job | Model | Why |
 |---|---|---|
 | Count every mention of the version 1 build tool, check every local link | Haiku | Mechanical, no judgement. 92 mentions, 442 links, 0 broken. |
-| Audit every number and claim | Opus | A missed error is costly. It found 17 issues. |
+| Audit every number and claim | Opus | Check the source tables before recommending a change. |
 | Rebuild charts, add the claims check, build the kit, write the pages | Sonnet | Building work with clear rules. |
 | Make every page agree with the corrected studies | Haiku | Mechanical. 31 wording fixes. |
 | Final review of the finished repo | Opus | Fresh eyes on everything. It caught a stale PDF and loose wording before publishing. |
@@ -99,25 +99,25 @@ Examples from the audit of this repo: [Target](../02-target-apple-product-profit
 4. Run `/audit-study 04-starbucks-video-creative-performance-analysis` and read what the two agents say about your answer.
 5. Compare with the [finished brief](../04-starbucks-video-creative-performance-analysis/CASE_STUDY.md). The key test is whether cost per fulfilled first order falls while seven-day uninstalls stay within 10%.
 
-## How I briefed it
+## Setting the brief
 
-I supplied the dataset, named the ten projects and defined what each decision had to respect. These two lines were in my original instructions to Codex, which built version 1.
+Each brief specifies the source data and the rules for the decision.
 
 > Build a single GitHub-ready repository containing 10 paid-media / performance marketing portfolio projects, each based on a real brand in the local "Marketing Dataset".
 
 > Every number in a case study must trace to a query. No invented figures.
 
-Each exercise folder includes its original assignment. The prompts below are shorter versions for reuse. They are not chat transcripts. The last one uses my client example.
+Each exercise folder includes its original assignment. The prompts below are shorter versions for reuse.
 
 ## Rebuild from source
 
 For a fresh analysis, open Claude Code in this repository, which holds the campaign briefs, requests and SQLite files. For a quick review, attach the linked table and the project's `outputs/results.csv`. The tables are already processed. To test the full workflow independently, withhold the finished outputs.
 
-Use this instruction before the ten exercise prompts. For the training example, use the single campaign summary and its own prompt.
+Use this instruction before the ten exercise prompts.
 
 > Work only from the files provided. Identify the campaign's success event, reporting cutoff and quality limit. Write and run SQL and Python to calculate the result. Keep one current report per delivery and event. Show exclusions, report dates and the calculation behind the recommendation. Separate undated figures from confirmed results. Respect all audience and budget limits. Return a short decision, a useful marketing deliverable and a table I can check. Flag missing evidence and leave unverified spend on hold.
 
-For a video review, supply the footage and the segment data. For work with client information, use approved summary figures and remove customer and account details first.
+For video reviews, supply the footage and the segment data.
 
 ## Prompts by assignment
 
@@ -210,12 +210,5 @@ For a video review, supply the footage and the segment data. For work with clien
 [Brief and source files](../10-cursor-developer-acquisition-strategy/) · [Delivery records](../10-cursor-developer-acquisition-strategy/outputs/results.csv) · [Segments](../10-cursor-developer-acquisition-strategy/outputs/segments.csv)
 
 > Compare cost per first passing review in each region. Reject ads above the starter-test failure limit even if video retention is strong. Return a capped spend plan and one line of copy to test. Check whether any ad already carries that line.
-
-<a id="training-provider"></a>
-### Training provider
-
-**Client reporting** · [Input table](../11-b2b-training-lead-generation/campaign.csv) · [See the output](../11-b2b-training-lead-generation/CASE_STUDY.md)
-
-> Use the campaign totals to prepare a short client update. Separate reported numbers from calculations. Show the arithmetic, explain the limits, say whether anything else changed in the period that could explain the lift, and tell sales what to collect before a budget increase.
 
 [Return to the portfolio](../README.md)

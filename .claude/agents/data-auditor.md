@@ -14,7 +14,7 @@ Steps:
 1. Read `CASE_STUDY.md` and `README.md`. List every number: counts, USD, percentages, rates, dates, durations.
 2. For each number, find the CSV and row that holds it (`outputs/results.csv`, `plan.csv`, and any other CSV in `outputs/`). Rounding to the displayed precision is fine. Derived numbers (a share, a total) must recompute from the CSV.
 3. Check the text against `portfolio/README.md` rules: latest report only, pending not counted, strict and conditional views kept apart, cheapest option that fails the quality limit not recommended.
-4. Check that rand figures use R17.46 per USD and say approximate. Study 11 and `real-work/` hold client figures: Study 11 names no client, and `real-work/` names only the employer (Mazda Southern Africa) with no customer or account details.
+4. Check that rand figures use R17.46 per USD and say approximate.
 5. Check each chart title's claim against its CSV (see `.claude/skills/chart-house-style/SKILL.md`).
 
 Report a table: number as written, file, row, value found, status (match, rounded, mismatch, no source).

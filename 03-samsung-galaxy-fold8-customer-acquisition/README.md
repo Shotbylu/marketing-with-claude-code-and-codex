@@ -1,6 +1,6 @@
 # Samsung | Did one Fold8 ad work in both states?
 
-[Claude Code for Marketing](../README.md) · Lungelo Sibisi · Regional media plan
+[Claude Code for Marketing](../README.md) · Regional media plan
 
 | **Brand** | Samsung |
 |---|---|

@@ -1,6 +1,6 @@
 # Target | Which Apple ad left more money after media costs?
 
-[Claude Code for Marketing](../README.md) · Lungelo Sibisi · Product selection
+[Claude Code for Marketing](../README.md) · Product selection
 
 | **Brand** | Target |
 |---|---|

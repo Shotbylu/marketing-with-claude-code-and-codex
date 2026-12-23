@@ -60,12 +60,12 @@ def selftest():
     assert handle('{"tool_input": {}}') is None
     assert handle(json.dumps({"tool_input": {"file_path": "C:/elsewhere/notes.txt"}})) is None
     assert handle(json.dumps({"tool_input": {"file_path": str(ROOT / "CLAUDE.md")}})) is None
-    assert handle(json.dumps({"tool_input": {"file_path": "11-b2b-training-lead-generation"}})) is None
+    assert handle(json.dumps({"tool_input": {"file_path": "unrelated-folder"}})) is None
     assert relevant(str(ROOT / "04-starbucks-video-creative-performance-analysis" / "CASE_STUDY.md"))
     assert relevant(str(ROOT / "README.md"))
     assert relevant(str(ROOT / "portfolio" / "core.py"))
     assert relevant(str(ROOT / "dashboard" / "export.py"))
-    assert not relevant(str(ROOT / "real-work" / "CASE_STUDY.md"))
+    assert not relevant(str(ROOT / "unrelated-folder" / "CASE_STUDY.md"))
     print("selftest ok: non-matching paths and malformed JSON handled; matching paths detected")
 
 

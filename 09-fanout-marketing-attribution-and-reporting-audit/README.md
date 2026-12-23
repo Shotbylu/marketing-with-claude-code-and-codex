@@ -1,6 +1,6 @@
 # Fanout | Did the winning ad survive a reporting audit?
 
-[Claude Code for Marketing](../README.md) · Lungelo Sibisi · Corrected performance report
+[Claude Code for Marketing](../README.md) · Corrected performance report
 
 | **Brand** | Fanout |
 |---|---|

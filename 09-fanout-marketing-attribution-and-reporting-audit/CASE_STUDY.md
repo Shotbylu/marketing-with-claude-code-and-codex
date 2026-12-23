@@ -4,7 +4,7 @@
 
 > **The first snapshot showed 160 first cross-posts. The signed review cut it to 120, and a different ad came out ahead on cost.**
 
-Lungelo Sibisi set the brief. Codex built the first analysis; Claude Code audited the numbers, corrected the claims and redrew the charts.
+Codex built the first analysis; Claude Code audited the numbers, corrected the claims and redrew the charts.
 
 ## Correction for the weekly report
 
